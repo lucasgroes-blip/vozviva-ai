@@ -3082,6 +3082,35 @@ Frase: "${ptText}"`;
     renderScenarios();
     openOnboarding(false);
 
+        (function setupAppIconAndManifest() {
+      try {
+        const manifest = {
+          name: "VozViva AI",
+          short_name: "VozViva AI",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#0f172a",
+          theme_color: "#0b0f19",
+          icons: [
+            {
+              src: "./icon-512.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "any maskable"
+            }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {
+        console.warn("Manifest dinâmico indisponível:", e);
+      }
+    })();
+
   </script>
 </body>
 </html>
