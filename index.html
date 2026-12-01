@@ -877,6 +877,20 @@
       text-align: center;
     }
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
+    /* Garante que títulos não fiquem pretos */
+    h1, h2, h3, .card-title, .scenario-title {
+      color: #f8fafc !important;
+    }
+
+    /* Compacta os botões do topo para não quebrar em 2 linhas */
+    .topbar-actions {
+      gap: 5px !important;
+    }
+    .topbar-actions .pill {
+      padding: 5px 8px !important;
+      font-size: 0.78rem !important;
+      white-space: nowrap !important;
+    }
   </style>
 </head>
 <body>
