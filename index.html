@@ -3084,6 +3084,27 @@ Frase: "${ptText}"`;
       document.getElementById("onboardingModal")?.classList.remove("open");
     }
 
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installPwaBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        showToast("📲 VozViva AI adicionado à sua tela inicial!");
+      }
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("installPwaBtn");
+      if (btn) btn.style.display = "none";
+    }
+
     // ======= INICIALIZAÇÃO =======
     syncDailyProgress();
     ensureStarterCards();
