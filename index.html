@@ -135,6 +135,101 @@
       overflow: hidden;
     }
 
+    .lesson-shortcut-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      width: 100%;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .lesson-shortcut-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      margin-bottom: 5px;
+    }
+
+    .lesson-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      margin-bottom: 8px;
+    }
+
+    .lesson-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+
+    .lesson-table th {
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.72rem;
+      padding: 6px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(39, 50, 77, 0.6);
+      vertical-align: middle;
+    }
+
+    .lesson-table tr:last-child td { border-bottom: none; }
+
+    .trap-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .quiz-feedback-note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      background: rgba(11, 15, 25, 0.65);
+      border-left: 3px solid var(--primary);
+      color: #e2e8f0;
+      display: none;
+    }
+
+    .quiz-feedback-note.open { display: block; }
+
     .stats-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -950,6 +1045,16 @@
           </div>
         </div>
 
+        <!-- Atalho para Aula Guiada Extra -->
+        <button type="button" class="lesson-shortcut-card" onclick="openGuidedLesson()">
+          <div>
+            <span class="lesson-badge">📘 Aula Extra • Do Zero</span>
+            <div style="font-weight:700; font-size:0.98rem; margin-bottom:3px;" id="hubLessonTitle">Verbo To Be Passo a Passo + Atividades</div>
+            <div class="subtext" style="font-size:0.78rem;" id="hubLessonSub">Explicação simples, tabela com áudio e exercícios guiados</div>
+          </div>
+          <span style="font-size:1.3rem;">➜</span>
+        </button>
+
         <!-- Hábito Diário de Retenção -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1009,6 +1114,16 @@
 
       <!-- GRAMMAR & TRANSLATOR VIEW -->
       <section class="view-section" id="view-grammar">
+        <!-- Atalho Aula Extra no Lab -->
+        <button type="button" class="lesson-shortcut-card" onclick="openGuidedLesson()">
+          <div>
+            <span class="lesson-badge">📘 Aula Extra • Iniciante</span>
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;" id="labLessonTitle">Abrir Aula Guiada: Verbo To Be</div>
+            <div class="subtext" style="font-size:0.77rem;">Aprenda do zero com exemplos falados e atividades</div>
+          </div>
+          <span style="font-size:1.25rem;">➜</span>
+        </button>
+
         <h2>Tradutor Contextual & Áudio</h2>
         <div class="card">
           <div class="field">
@@ -1021,6 +1136,15 @@
 
         <h2 style="margin-top:18px;">Exercício de Gramática Prática</h2>
         <div id="grammarList"></div>
+      </section>
+
+      <!-- GUIDED EXTRA LESSON VIEW -->
+      <section class="view-section" id="view-lesson">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <button type="button" class="pill" onclick="closeGuidedLesson()">← Voltar</button>
+          <span class="lesson-badge" style="margin:0;">📘 Aula Extra Guiada</span>
+        </div>
+        <div id="guidedLessonContent"></div>
       </section>
     </main>
 
@@ -1213,6 +1337,61 @@
     const LANG_META = {
       "en-US": {
         flag: "🇺🇸 EN", name: "Inglês",
+        guidedLesson: {
+          shortTitle: "Verbo To Be Passo a Passo + Atividades",
+          title: "📘 Aula Guiada: Verbo To Be do Zero",
+          intro: "Em português temos dois verbos diferentes: <strong>SER</strong> (quem você é) e <strong>ESTAR</strong> (como ou onde você está). Em inglês, <strong>uma única palavra</strong> faz os dois papéis: o verbo <strong>TO BE</strong>.",
+          howItWorks: [
+            "<strong>Afirmativa (Normal):</strong> Pessoa + verbo → <em>I am Lucas</em> (Eu sou Lucas) / <em>I am tired</em> (Estou cansado).",
+            "<strong>Negativa (Não é / Não está):</strong> Basta colocar <strong>not</strong> depois do verbo → <em>She is not here</em> (Ela não está aqui).",
+            "<strong>Pergunta (?):</strong> O verbo troca de lugar e vai para o começo → <em>Are you ready?</em> (Você está pronto?)."
+          ],
+          rows: [
+            { pron: "I (Eu)", form: "am (I'm)", ex: "I'm from Brazil.", pt: "Eu sou do Brasil." },
+            { pron: "You (Você / Vocês)", form: "are (you're)", ex: "You are very nice.", pt: "Você é muito legal." },
+            { pron: "He (Ele)", form: "is (he's)", ex: "He is at work.", pt: "Ele está no trabalho." },
+            { pron: "She (Ela)", form: "is (she's)", ex: "She is a teacher.", pt: "Ela é professora." },
+            { pron: "It (Coisa / Animal / Clima)", form: "is (it's)", ex: "It is cold today.", pt: "Está frio hoje." },
+            { pron: "We (Nós)", form: "are (we're)", ex: "We are ready.", pt: "Nós estamos prontos." },
+            { pron: "They (Eles / Elas)", form: "are (they're)", ex: "They are my friends.", pt: "Eles são meus amigos." }
+          ],
+          traps: [
+            "❌ <em>I have 25 years</em> → ✅ <strong>I am 25 years old</strong> (Idade usa <em>to be</em>, nunca <em>have</em>).",
+            "❌ <em>I have hungry / cold</em> → ✅ <strong>I am hungry / I am cold</strong> (Fome, sede, calor e frio usam <em>to be</em>).",
+            "❌ <em>Is raining</em> → ✅ <strong>It is raining</strong> (Em inglês a frase sempre precisa de sujeito, como <em>It</em>)."
+          ],
+          practicePhrase: "I'm from Brazil and I'm ready to learn.",
+          activities: [
+            {
+              step: "Atividade 1 • Identificando quem fala",
+              q: "Você quer dizer 'Eu estou em casa'. Qual forma completa 'I ___ at home'?",
+              opts: ["is", "am", "are"],
+              ans: 1,
+              why: "Com 'I' (eu), a única forma correta no presente é 'am' (ou a contração 'I'm')."
+            },
+            {
+              step: "Atividade 2 • Falando de outra pessoa ou coisa",
+              q: "Como dizer 'O café está quente' em inglês?",
+              opts: ["The coffee am hot.", "The coffee are hot.", "The coffee is hot."],
+              ans: 2,
+              why: "'The coffee' equivale a 'it' (uma coisa no singular), por isso usa 'is'."
+            },
+            {
+              step: "Atividade 3 • Fazendo uma pergunta",
+              q: "Para perguntar 'Você está cansado?', como fica a ordem das palavras?",
+              opts: ["You are tired?", "Are you tired?", "Is you tired?"],
+              ans: 1,
+              why: "Na pergunta, 'are' vem antes de 'you': 'Are you tired?'."
+            },
+            {
+              step: "Atividade 4 • Armadilha do português",
+              q: "Qual frase significa 'Estou com fome' em inglês natural?",
+              opts: ["I have hungry.", "I am hungry.", "I are hungry."],
+              ans: 1,
+              why: "Sensações como fome e sede usam o verbo to be ('I am hungry'), não 'have'."
+            }
+          ]
+        },
         dict: {
           "hello": "olá", "welcome": "bem-vindo", "would": "gostaria/iria", "like": "gostar",
           "coffee": "café", "please": "por favor", "size": "tamanho", "small": "pequeno",
@@ -1327,11 +1506,57 @@
       },
       "es-ES": {
         flag: "🇪🇸 ES", name: "Espanhol",
+        guidedLesson: {
+          shortTitle: "Ser vs Estar Passo a Passo + Atividades",
+          title: "📘 Aula Guiada: Ser vs Estar (O 'To Be' do Espanhol)",
+          intro: "Diferente do inglês, o espanhol separa <strong>SER</strong> e <strong>ESTAR</strong> igual ao português. A regra prática é: <strong>SER</strong> = identidade e características permanentes; <strong>ESTAR</strong> = estado passageiro e localização.",
+          howItWorks: [
+            "<strong>Use SER:</strong> nome, nacionalidade, profissão e características fixas → <em>Soy de Brasil</em> (Sou do Brasil).",
+            "<strong>Use ESTAR:</strong> humor, sensação momentânea e lugar onde algo está → <em>Estoy cansado</em> (Estou cansado) / <em>Madrid está en España</em>.",
+            "<strong>Negativa e Pergunta:</strong> coloque <strong>no</strong> antes do verbo para negar (<em>No estoy listo</em>) e use <strong>¿...?</strong> para perguntar."
+          ],
+          rows: [
+            { pron: "Yo (Eu)", form: "soy / estoy", ex: "Soy Lucas y estoy bien.", pt: "Sou Lucas e estou bem." },
+            { pron: "Tú (Você)", form: "eres / estás", ex: "¿De dónde eres? ¿Cómo estás?", pt: "De onde você é? Como você está?" },
+            { pron: "Él / Ella (Ele / Ela)", form: "es / está", ex: "Ella es médica y está aquí.", pt: "Ela é médica e está aqui." },
+            { pron: "Nosotros (Nós)", form: "somos / estamos", ex: "Somos amigos y estamos listos.", pt: "Somos amigos e estamos prontos." },
+            { pron: "Ellos / Ellas (Eles)", form: "son / están", ex: "Ellos son de Madrid.", pt: "Eles são de Madrid." }
+          ],
+          traps: [
+            "❌ <em>Estoy de Brasil</em> → ✅ <strong>Soy de Brasil</strong> (Origem não muda, então usa <em>SER</em>).",
+            "❌ <em>Soy cansado hoy</em> → ✅ <strong>Estoy cansado hoy</strong> (Cansaço é passageiro, então usa <em>ESTAR</em>).",
+            "💡 Dica rápida: localização de lugares sempre usa <em>ESTAR</em> (<em>El hotel está cerca</em>)."
+          ],
+          practicePhrase: "Soy de Brasil y estoy muy bien hoy.",
+          activities: [
+            {
+              step: "Atividade 1 • Origem e identidade",
+              q: "Para dizer 'Eu sou do Brasil', qual forma você usa?",
+              opts: ["Estoy de Brasil.", "Soy de Brasil.", "Eres de Brasil."],
+              ans: 1,
+              why: "Origem e nacionalidade são permanentes, portanto usam o verbo SER ('soy')."
+            },
+            {
+              step: "Atividade 2 • Estado momentâneo",
+              q: "Você trabalhou muito e quer dizer 'Hoje estou cansado':",
+              opts: ["Hoy soy cansado.", "Hoy estoy cansado.", "Hoy es cansado."],
+              ans: 1,
+              why: "Estar cansado é um estado passageiro, então usa-se ESTAR ('estoy')."
+            },
+            {
+              step: "Atividade 3 • Localização",
+              q: "Como dizer 'O banheiro está ali' em espanhol?",
+              opts: ["El baño es allí.", "El baño está allí.", "El baño son allí."],
+              ans: 1,
+              why: "Para indicar onde uma pessoa ou lugar está, o espanhol usa ESTAR ('está')."
+            }
+          ]
+        },
         dict: {
           "hola": "olá", "café": "café", "por": "por", "favor": "favor", "grande": "grande",
           "cuánto": "quanto", "cuesta": "custa", "reserva": "reserva", "habitación": "quarto",
           "soy": "sou", "eres": "és/é", "es": "é", "somos": "somos", "son": "são",
-          "estoy": "estou", "estás": "estás/está", "está": "está", "estamos": "estamos", "están": "están"
+          "estoy": "estou", "estás": "estás/está", "está": "está", "estamos": "estamos", "están": "estão"
         },
         scenarios: [
           {
@@ -1396,6 +1621,52 @@
       },
       "fr-FR": {
         flag: "🇫🇷 FR", name: "Francês",
+        guidedLesson: {
+          shortTitle: "Verbo Être Passo a Passo + Atividades",
+          title: "📘 Aula Guiada: Verbo Être (O 'To Be' do Francês)",
+          intro: "Assim como o 'to be' do inglês, o verbo <strong>ÊTRE</strong> em francês significa tanto <strong>SER</strong> quanto <strong>ESTAR</strong>. Ele muda conforme a pessoa da frase.",
+          howItWorks: [
+            "<strong>Afirmativa:</strong> Pessoa + verbo → <em>Je suis prêt</em> (Estou pronto) / <em>Il est ici</em> (Ele está aqui).",
+            "<strong>Negativa:</strong> Envolva o verbo com <strong>ne ... pas</strong> → <em>Je ne suis pas fatigué</em> (Não estou cansado).",
+            "<strong>Atenção à pronúncia:</strong> Em <em>il est</em> e <em>ils sont</em>, o <strong>s</strong> e o <strong>t</strong> finais são mudos."
+          ],
+          rows: [
+            { pron: "Je (Eu)", form: "suis", ex: "Je suis du Brésil.", pt: "Eu sou do Brasil." },
+            { pron: "Tu (Você - informal)", form: "es", ex: "Tu es prêt ?", pt: "Você está pronto?" },
+            { pron: "Il / Elle (Ele / Ela)", form: "est", ex: "Elle est sympa.", pt: "Ela é simpática." },
+            { pron: "Nous (Nós)", form: "sommes", ex: "Nous sommes là.", pt: "Nós estamos aqui." },
+            { pron: "Vous (Vocês / Formal)", form: "êtes", ex: "Vous êtes prêts ?", pt: "Vocês estão prontos?" },
+            { pron: "Ils / Elles (Eles / Elas)", form: "sont", ex: "Ils sont à Paris.", pt: "Eles estão em Paris." }
+          ],
+          traps: [
+            "❌ <em>Je suis 25 ans</em> → ✅ <strong>J'ai 25 ans</strong> (Idade em francês usa <em>avoir</em> = ter, não <em>être</em>).",
+            "❌ <em>Je suis faim</em> → ✅ <strong>J'ai faim</strong> (Fome e sede também usam <em>avoir</em>)."
+          ],
+          practicePhrase: "Je suis prêt et nous sommes ici.",
+          activities: [
+            {
+              step: "Atividade 1 • Falando de você",
+              q: "Como dizer 'Eu estou pronto' em francês?",
+              opts: ["Je est prêt.", "Je suis prêt.", "Je sommes prêt."],
+              ans: 1,
+              why: "Com 'Je' (eu), o verbo être se conjuga como 'suis'."
+            },
+            {
+              step: "Atividade 2 • Falando de nós",
+              q: "Qual opção significa 'Nós estamos aqui'?",
+              opts: ["Nous sommes ici.", "Nous sont ici.", "Nous es ici."],
+              ans: 0,
+              why: "Com 'Nous' (nós), usamos 'sommes' (pronuncia-se 'som')."
+            },
+            {
+              step: "Atividade 3 • Armadilha da idade",
+              q: "Qual frase está certa para dizer 'Tenho 30 anos'?",
+              opts: ["Je suis 30 ans.", "J'ai 30 ans.", "Il est 30 ans."],
+              ans: 1,
+              why: "Em francês, idade usa o verbo ter ('J'ai'), nunca 'être'."
+            }
+          ]
+        },
         dict: {
           "bonjour": "olá", "café": "café", "merci": "obrigado", "combien": "quanto", "chambre": "quarto",
           "suis": "sou/estou", "es": "és/está", "est": "é/está", "sommes": "somos/estamos",
@@ -1451,6 +1722,52 @@
       },
       "de-DE": {
         flag: "🇩🇪 DE", name: "Alemão",
+        guidedLesson: {
+          shortTitle: "Verbo Sein Passo a Passo + Atividades",
+          title: "📘 Aula Guiada: Verbo Sein (O 'To Be' do Alemão)",
+          intro: "Em alemão, o verbo <strong>SEIN</strong> reúne tanto <strong>SER</strong> quanto <strong>ESTAR</strong>, exatamente como o 'to be' do inglês.",
+          howItWorks: [
+            "<strong>Afirmativa:</strong> O verbo fica na 2ª posição da frase → <em>Ich bin müde</em> (Estou cansado).",
+            "<strong>Negativa:</strong> Coloque <strong>nicht</strong> depois do verbo → <em>Ich bin nicht müde</em> (Não estou cansado).",
+            "<strong>Pergunta (?):</strong> O verbo vai para a 1ª posição → <em>Bist du bereit?</em> (Você está pronto?)."
+          ],
+          rows: [
+            { pron: "ich (eu)", form: "bin", ex: "Ich bin aus Brasilien.", pt: "Eu sou do Brasil." },
+            { pron: "du (você - informal)", form: "bist", ex: "Du bist sehr nett.", pt: "Você é muito legal." },
+            { pron: "er / sie / es (ele / ela)", form: "ist", ex: "Der Kaffee ist heiß.", pt: "O café está quente." },
+            { pron: "wir (nós)", form: "sind", ex: "Wir sind bereit.", pt: "Nós estamos prontos." },
+            { pron: "ihr (vocês)", form: "seid", ex: "Seid ihr hier?", pt: "Vocês estão aqui?" },
+            { pron: "sie / Sie (eles / formal)", form: "sind", ex: "Sie sind willkommen.", pt: "Eles / O(a) senhor(a) são bem-vindos." }
+          ],
+          traps: [
+            "💡 Note que <strong>wir</strong> (nós), <strong>sie</strong> (eles) e <strong>Sie</strong> (você formal) usam a mesma forma: <strong>sind</strong>.",
+            "❌ <em>Ich habe 25 Jahre</em> → ✅ <strong>Ich bin 25 Jahre alt</strong> (Idade em alemão usa <em>sein</em>, como no inglês)."
+          ],
+          practicePhrase: "Ich bin bereit und wir sind hier.",
+          activities: [
+            {
+              step: "Atividade 1 • Falando de você",
+              q: "Qual forma de SEIN completa 'Ich ___ müde' (Estou cansado)?",
+              opts: ["bist", "bin", "sind"],
+              ans: 1,
+              why: "Com 'ich' (eu), o verbo sein vira 'bin'."
+            },
+            {
+              step: "Atividade 2 • Falando de nós ou eles",
+              q: "Como dizer 'Nós estamos prontos' em alemão?",
+              opts: ["Wir bin bereit.", "Wir ist bereit.", "Wir sind bereit."],
+              ans: 2,
+              why: "Com 'wir' (nós), usamos 'sind'."
+            },
+            {
+              step: "Atividade 3 • Idade em alemão",
+              q: "Qual frase significa 'Tenho 20 anos'?",
+              opts: ["Ich bin 20 Jahre alt.", "Ich habe 20 Jahre.", "Ich bist 20 Jahre."],
+              ans: 0,
+              why: "Assim como no inglês, a idade usa o verbo ser/estar ('Ich bin...')."
+            }
+          ]
+        },
         dict: {
           "hallo": "olá", "kaffee": "café", "bitte": "por favor", "danke": "obrigado",
           "bin": "sou/estou", "bist": "és/estás", "ist": "é/está", "sind": "somos/estamos/são", "seid": "sois/estais"
@@ -1700,6 +2017,7 @@
     let pronRecognition = null;
     let isPronRecording = false;
     let fallbackAudioPlayer = null;
+    let lessonReturnTab = "hub";
 
     function syncDailyProgress() {
       const today = getTodayKey();
@@ -1917,8 +2235,9 @@
 
     // ======= NAVEGAÇÃO =======
     function switchTab(tab) {
+      const navTab = tab === "lesson" ? lessonReturnTab : tab;
       document.querySelectorAll(".nav-item").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
+        b.classList.toggle("active", b.dataset.tab === navTab);
       });
 
       const mainScroll = document.getElementById("mainScroll");
@@ -1932,11 +2251,23 @@
         stopMicIfActive();
         rpView.classList.remove("active");
         mainScroll.style.display = "block";
+        mainScroll.scrollTop = 0;
         document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
         document.getElementById("view-" + tab).classList.add("active");
         if (tab === "vocab") renderSRS();
         if (tab === "grammar") renderGrammar();
+        if (tab === "lesson") renderGuidedLesson();
       }
+    }
+
+    function openGuidedLesson() {
+      const activeSec = document.querySelector(".view-section.active");
+      lessonReturnTab = activeSec && activeSec.id === "view-grammar" ? "grammar" : "hub";
+      switchTab("lesson");
+    }
+
+    function closeGuidedLesson() {
+      switchTab(lessonReturnTab || "hub");
     }
 
     // ======= HUB & CENÁRIOS =======
@@ -1952,6 +2283,14 @@
       document.getElementById("dailyGoalBar").style.width = `${Math.min(100, state.xp)}%`;
       document.getElementById("statPhrases").textContent = state.phrasesSpoken;
       document.getElementById("statMistakesFixed").textContent = state.mistakesSaved;
+
+      const lessonMeta = meta.guidedLesson;
+      if (lessonMeta) {
+        const hubTitle = document.getElementById("hubLessonTitle");
+        const labTitle = document.getElementById("labLessonTitle");
+        if (hubTitle) hubTitle.textContent = lessonMeta.shortTitle;
+        if (labTitle) labTitle.textContent = `Abrir Aula Guiada: ${lessonMeta.shortTitle}`;
+      }
 
       const langCards = state.flashcards.filter(c => c.lang === state.lang);
       const due = langCards.filter(c => c.nextReview <= Date.now()).length;
@@ -3092,6 +3431,106 @@ Responda APENAS um JSON válido com estas chaves:
       showToast("Card salvo!");
     }
 
+    // ======= AULA EXTRA GUIADA =======
+    function renderGuidedLesson() {
+      const container = document.getElementById("guidedLessonContent");
+      const lesson = LANG_META[state.lang]?.guidedLesson;
+      if (!container || !lesson) return;
+
+      container.innerHTML = `
+        <div class="card hero-card">
+          <h2 style="margin-bottom:8px;">${esc(lesson.title)}</h2>
+          <p class="subtext">${lesson.intro}</p>
+        </div>
+
+        <div class="card">
+          <span class="lesson-step-pill">Passo 1 • Como montar frases</span>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:0.84rem; color:#e2e8f0; line-height:1.45;">
+            ${lesson.howItWorks.map(item => `<div>• ${item}</div>`).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="lesson-step-pill">Passo 2 • Tabela com Áudio (Toque para ouvir)</span>
+          <table class="lesson-table">
+            <thead>
+              <tr>
+                <th>Pessoa</th>
+                <th>Verbo</th>
+                <th>Exemplo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${lesson.rows.map(r => `
+                <tr>
+                  <td><strong>${esc(r.pron)}</strong></td>
+                  <td style="color:#a5b4fc; font-weight:700;">${esc(r.form)}</td>
+                  <td>
+                    <div style="font-weight:600; color:#fff;">${esc(r.ex)}</div>
+                    <div style="font-size:0.74rem; color:var(--muted);">${esc(r.pt)}</div>
+                  </td>
+                  <td style="text-align:right;">
+                    <button type="button" class="mini-icon-btn" data-speak="${esc(r.ex)}" title="Ouvir frase">🔊</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="pill" data-speak="${esc(lesson.practicePhrase)}" data-rate="0.88">🔊 Ouvir frase-modelo</button>
+            <button type="button" class="pill" data-practice="${esc(lesson.practicePhrase)}">🎯 Treinar pronúncia</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="lesson-step-pill">Passo 3 • Cuidados para quem fala Português</span>
+          ${lesson.traps.map(t => `<div class="trap-box">${t}</div>`).join("")}
+        </div>
+
+        <h3 style="margin:16px 0 8px;">Passo 4 • Atividade Prática Guiada</h3>
+        ${lesson.activities.map((act, idx) => {
+          const noteId = `lesson_note_${idx}`;
+          return `
+            <div class="card">
+              <div style="font-size:0.74rem; color:var(--accent); font-weight:700; margin-bottom:4px;">${esc(act.step)}</div>
+              <div style="font-size:0.88rem; font-weight:600; margin-bottom:6px;">${esc(act.q)}</div>
+              ${act.opts.map((o, oi) => `
+                <button type="button" class="quiz-opt" onclick="checkGuidedActivity(this, ${oi === act.ans}, '${noteId}')">${esc(o)}</button>
+              `).join("")}
+              <div class="quiz-feedback-note" id="${noteId}">💡 ${esc(act.why)}</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function checkGuidedActivity(btn, isCorrect, noteId) {
+      syncDailyProgress();
+      btn.parentElement.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+      btn.classList.add(isCorrect ? "correct" : "wrong");
+      document.getElementById(noteId)?.classList.add("open");
+      if (isCorrect) {
+        awardXp(10);
+        saveState();
+        showToast("✅ Muito bem! +10 XP");
+      } else {
+        showToast("Veja a explicação logo abaixo da pergunta.");
+      }
+    }
+
+    document.getElementById("guidedLessonContent").addEventListener("click", (e) => {
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        speakText(speakBtn.dataset.speak, parseFloat(speakBtn.dataset.rate || "0.9"));
+        return;
+      }
+      const practiceBtn = e.target.closest("[data-practice]");
+      if (practiceBtn) {
+        openPronModal(practiceBtn.dataset.practice);
+      }
+    });
+
     // ======= GRAMÁTICA & TRADUTOR =======
     function renderGrammar() {
       const list = document.getElementById("grammarList");
@@ -3246,6 +3685,9 @@ Responda APENAS um JSON válido com estas chaves:
       saveState();
       renderScenarios();
       renderHubStats();
+      if (document.getElementById("view-lesson")?.classList.contains("active")) {
+        renderGuidedLesson();
+      }
       closeSettings();
       showToast("Configurações salvas!");
     }
