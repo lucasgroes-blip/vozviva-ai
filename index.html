@@ -1,0 +1,3067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VozViva AI — Tutor de Idiomas Inteligente</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1b2438;
+      --border: #27324d;
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.25);
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 16px;
+      --nav-h: 68px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #050811;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.7);
+      border-left: 1px solid #1a2234;
+      border-right: 1px solid #1a2234;
+    }
+
+    /* Header */
+    .topbar {
+      padding: 14px 18px;
+      background: rgba(19, 26, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      display: grid; place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .pill:hover { border-color: var(--primary); }
+
+    /* Main Content */
+    .main-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px calc(var(--nav-h) + 20px);
+      scroll-behavior: smooth;
+    }
+
+    .view-section { display: none; animation: fadeIn 0.2s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { font-size: 1.2rem; margin-bottom: 12px; font-weight: 700; }
+    h3 { font-size: 0.95rem; margin-bottom: 8px; font-weight: 600; color: var(--text); }
+    .subtext { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #1b2240, #131a2a);
+      border: 1px solid #323e66;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .stat-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #34d399);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Daily Quests */
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quest-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      gap: 8px;
+    }
+
+    .quest-item.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+    }
+
+    .quest-progress-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      white-space: nowrap;
+    }
+
+    .quest-item.done .quest-progress-pill {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    /* Scenario Grid */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .scenario-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .scenario-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      background: var(--surface-2);
+    }
+
+    .scenario-icon { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+    .scenario-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+    .scenario-meta { font-size: 0.74rem; color: var(--muted); }
+
+    /* Roleplay View */
+    .roleplay-container {
+      display: none;
+      flex-direction: column;
+      height: calc(100dvh - 61px - var(--nav-h));
+    }
+
+    .roleplay-container.active { display: flex; }
+
+    .mission-panel {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+    }
+
+    .mission-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .mission-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mission-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mission-chip.done {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-wrap { display: flex; flex-direction: column; max-width: 88%; }
+    .msg-wrap.user { align-self: flex-end; align-items: flex-end; }
+    .msg-wrap.ai { align-self: flex-start; align-items: flex-start; }
+
+    .msg-bubble {
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      position: relative;
+    }
+
+    .msg-wrap.ai .msg-bubble {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-wrap.user .msg-bubble {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .word-token {
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.45);
+      transition: background 0.15s;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    .word-token:hover { background: rgba(99, 102, 241, 0.35); color: #fff; }
+
+    .msg-tools {
+      display: flex;
+      gap: 8px;
+      margin-top: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tool-btn:hover { color: var(--text); border-color: var(--primary); }
+
+    .translation-box {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(11, 15, 25, 0.6);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 2px solid var(--primary);
+      display: none;
+    }
+    .translation-box.open { display: block; }
+
+    /* Feedback / Native Correction & Speech Analysis Card */
+    .feedback-card {
+      margin-top: 6px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    .feedback-card.perfect {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .speech-meter {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+
+    .speech-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+    }
+
+    .word-diff-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .diff-chip {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .diff-chip.match {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    .diff-chip.miss {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      text-decoration: underline;
+    }
+
+    .card-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .save-srs-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .save-srs-btn.saved {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      cursor: default;
+    }
+
+    .live-transcript-bar {
+      padding: 6px 14px;
+      background: rgba(239, 68, 68, 0.12);
+      border-top: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      font-size: 0.78rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .live-transcript-bar.active { display: flex; }
+
+    /* Hint bar & Composer */
+    .hint-bar {
+      padding: 6px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .hint-chip {
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hint-chip:hover { border-color: var(--primary); color: #fff; }
+
+    .chat-composer {
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--primary); }
+
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: none;
+      display: grid; place-items: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .mic-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .mic-btn.recording {
+      background: var(--danger);
+      color: #fff;
+      animation: pulse 1.2s infinite;
+    }
+    .send-btn { background: var(--primary); color: #fff; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* SRS Flashcards */
+    .flashcard-box {
+      background: linear-gradient(155deg, var(--surface-2), var(--surface));
+      border: 1px solid #334166;
+      border-radius: 20px;
+      padding: 26px 20px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .fc-tag {
+      position: absolute;
+      top: 12px; left: 14px;
+      font-size: 0.7rem;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .fc-mastery-tag {
+      position: absolute;
+      top: 12px; right: 14px;
+      font-size: 0.68rem;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .fc-front { font-size: 1.35rem; font-weight: 700; margin-bottom: 8px; margin-top: 10px; }
+    .fc-example { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    .fc-back {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      display: none;
+    }
+    .fc-back.visible { display: block; }
+
+    .phonetic-box {
+      margin-top: 10px;
+      background: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: left;
+      font-size: 0.78rem;
+    }
+
+    .syllable-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .syllable-stress {
+      color: #fbbf24;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .phonetic-tips-list {
+      margin-top: 5px;
+      padding-left: 16px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .srs-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .srs-btn {
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .srs-btn.hard { border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+    .srs-btn.good { border-color: rgba(99,102,241,0.5); color: #a5b4fc; }
+    .srs-btn.easy { border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+
+    /* Deck Manager */
+    .deck-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .deck-search {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .deck-search:focus { border-color: var(--primary); }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      white-space: nowrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: var(--primary);
+      color: #c7d2fe;
+    }
+
+    .deck-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .deck-item-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .deck-item-sub {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .deck-item-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .badge-mini {
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .badge-mini.mastered {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .badge-mini.hard {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+
+    .deck-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .mini-icon-btn:hover { border-color: var(--primary); color: var(--text); }
+    .mini-icon-btn.del:hover { border-color: var(--danger); color: #fca5a5; }
+
+    /* Grammar & Translator */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .quiz-opt.correct { background: rgba(16,185,129,0.2); border-color: var(--accent); color: #6ee7b7; }
+    .quiz-opt.wrong { background: rgba(239,68,68,0.2); border-color: var(--danger); color: #fca5a5; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(19, 26, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item span.ico { font-size: 1.25rem; }
+    .nav-item.active { color: var(--primary); }
+
+    /* Modal & Popover */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .field select, .field input, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .pron-target-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pron-attempt-box {
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--primary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🎙️</div>
+        <div>
+          <div>VozViva AI</div>
+          <div id="headerModeLabel" style="font-size:0.68rem; color:var(--accent); font-weight:500;">Modo Demo Ativo • Sem Anúncios</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill" id="langPill" onclick="openSettings()">🇺🇸 EN</button>
+        <button class="pill" onclick="openSettings()">⚙️</button>
+        <button type="button" class="pill" onclick="openOnboarding(true)" title="Ver guia rápido">❓ Guia</button>
+      </div>
+
+    </header>
+
+    <!-- HUB VIEW -->
+    <main class="main-view" id="mainScroll">
+      <section class="view-section active" id="view-hub">
+        <div class="card hero-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="subtext">Meta Diária de Fluência • <span id="globalRankLabel">Nível 1</span></div>
+              <h2 style="margin:2px 0 0;" id="greetingTitle">Pronto para falar hoje?</h2>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.55rem;">🔥 <span id="streakCount" style="font-size:1.1rem;">1</span></div>
+              <div style="font-size:0.68rem; color:var(--muted);">Recorde: <span id="bestStreakCount">1</span>d</div>
+            </div>
+          </div>
+
+          <div class="progress-bar"><div class="progress-fill" id="dailyGoalBar"></div></div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:0.75rem; color:var(--muted);">
+            <span id="xpLabel">0 / 100 XP hoje</span>
+            <span id="levelBadge">CEFR B1</span>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val" id="statPhrases">0</div>
+              <div class="stat-lbl">Frases faladas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statCardsDue">0</div>
+              <div class="stat-lbl">P/ revisar</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statMastered">0</div>
+              <div class="stat-lbl">Dominados</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statMistakesFixed">0</div>
+              <div class="stat-lbl">Erros salvos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hábito Diário de Retenção -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">📅 Ciclo Diário de Retenção</h3>
+            <span class="subtext" style="font-size:0.74rem;" id="questBonusStatus">Bônus +30 XP</span>
+          </div>
+          <div class="quest-list" id="dailyQuestsList"></div>
+        </div>
+
+        <h2>Missões de Roleplay</h2>
+        <p class="subtext" style="margin-bottom:12px;">
+          Converse por voz ou texto. Cada missão tem objetivos reais e salva seus erros no seu deck automaticamente.
+        </p>
+        <div class="scenario-grid" id="scenarioGrid"></div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3>⚡ Por que o VozViva acelera sua memorização?</h3>
+          <p class="subtext">
+            • <strong>Divisão silábica & tônica</strong> automática em cada frase treinada.<br/>
+            • <strong>SRS adaptativo</strong> que alonga intervalos conforme você domina.<br/>
+            • <strong>Comparação de fala</strong> palavra por palavra com dicas fonéticas.
+          </p>
+        </div>
+      </section>
+
+      <!-- VOCAB SRS VIEW -->
+      <section class="view-section" id="view-vocab">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 style="margin:0;">Revisão Inteligente (SRS)</h2>
+          <button class="pill" onclick="openAddCardModal()">+ Novo Card</button>
+        </div>
+        <p class="subtext" style="margin-bottom:14px;">
+          Intervalos progressivos baseados na sua facilidade de lembrança + guia silábico no verso.
+        </p>
+
+        <div id="srsContainer"></div>
+
+        <!-- Gerenciador & Backup do Deck -->
+        <div class="card" style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+            <h3 style="margin:0;">📚 Meu Deck (<span id="deckTotalCount">0</span>)</h3>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="pill" onclick="exportDeckJSON()" title="Baixar backup em JSON">⬇️ Exportar</button>
+              <button type="button" class="pill" onclick="triggerImportDeck()" title="Importar backup JSON">⬆️ Importar</button>
+              <input type="file" id="importDeckFile" accept=".json,application/json" style="display:none;" onchange="importDeckJSON(event)" />
+            </div>
+          </div>
+
+          <div class="deck-toolbar">
+            <input type="text" class="deck-search" id="deckSearchInput" placeholder="Buscar frase, tradução ou dica..." oninput="renderDeckManager()" />
+          </div>
+
+          <div class="filter-row" id="deckFilterRow"></div>
+          <div id="deckListContainer"></div>
+        </div>
+      </section>
+
+      <!-- GRAMMAR & TRANSLATOR VIEW -->
+      <section class="view-section" id="view-grammar">
+        <h2>Tradutor Contextual & Áudio</h2>
+        <div class="card">
+          <div class="field">
+            <label>Digite uma frase em português para gerar no idioma alvo (com explicação de uso)</label>
+            <input type="text" id="quickTransInput" placeholder="Ex: Eu gostaria de pagar a conta, por favor" />
+          </div>
+          <button type="button" class="btn-primary" onclick="runSmartTranslate()">Traduzir + Ouvir Pronúncia</button>
+          <div id="quickTransResult" style="margin-top:12px; display:none;"></div>
+        </div>
+
+        <h2 style="margin-top:18px;">Exercício de Gramática Prática</h2>
+        <div id="grammarList"></div>
+      </section>
+    </main>
+
+    <!-- ROLEPLAY CHAT VIEW -->
+    <section class="roleplay-container" id="view-roleplay">
+      <div class="mission-panel">
+        <div class="mission-header">
+          <strong id="rpTitle">☕ Cafeteria</strong>
+          <button type="button" class="tool-btn" onclick="switchTab('hub')">Trocar Missão</button>
+        </div>
+        <div class="mission-list" id="missionList"></div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="live-transcript-bar" id="liveTranscriptBar">
+        <span id="liveTranscriptText">🎙️ Ouvindo...</span>
+        <button type="button" class="tool-btn" onclick="stopMicIfActive()">Parar</button>
+      </div>
+
+      <div class="hint-bar" id="hintBar"></div>
+
+      <div class="chat-composer">
+        <button type="button" class="icon-btn mic-btn" id="micBtn" onclick="toggleMic()" title="Falar no microfone">🎙️</button>
+        <input type="text" class="chat-input" id="chatInput" placeholder="Fale no mic ou digite aqui..." onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button type="button" class="icon-btn send-btn" onclick="sendMessage()" title="Enviar">➤</button>
+      </div>
+    </section>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-tab="hub" onclick="switchTab('hub')">
+        <span class="ico">🏠</span><span>Início</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="roleplay" onclick="switchTab('roleplay')">
+        <span class="ico" style="filter: drop-shadow(0 0 6px rgba(99,102,241,0.55));">💬</span><span>Conversar</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="vocab" onclick="switchTab('vocab')">
+        <span class="ico">🧠</span><span>Flashcards</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="grammar" onclick="switchTab('grammar')">
+        <span class="ico">⚡</span><span>Lab & Tradutor</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Pronunciation & Phonetics Practice Modal -->
+  <div class="modal-backdrop" id="pronModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0;">🎯 Pronúncia & Sílabas</h2>
+        <button type="button" class="pill" onclick="closePronModal()">✕</button>
+      </div>
+      <div class="pron-target-box">
+        <div class="subtext" style="font-size:0.74rem; margin-bottom:4px;">Frase alvo:</div>
+        <div id="pronTargetPhrase" style="font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:8px;"></div>
+        <div id="pronPhoneticGuide"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" class="pill" id="pronListenNormal">🔊 Ouvir 1.0x</button>
+          <button type="button" class="pill" id="pronListenSlow">🐢 Ouvir 0.72x</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="pronMicBtn" onclick="togglePronMic()">
+        🎙️ Falar Agora e Comparar
+      </button>
+
+      <div class="pron-attempt-box" id="pronAttemptBox">
+        <div class="subtext">Observe a <strong>sílaba tônica em destaque</strong> acima, ouça o áudio e toque em <strong>Falar Agora</strong> para avaliar sua pronúncia.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2 style="margin-bottom:14px;">Configurações do Tutor</h2>
+      <div class="field">
+        <label>Idioma que você está aprendendo</label>
+        <select id="cfgLang">
+          <option value="en-US">🇺🇸 Inglês (English)</option>
+          <option value="es-ES">🇪🇸 Espanhol (Español)</option>
+          <option value="fr-FR">🇫🇷 Francês (Français)</option>
+          <option value="de-DE">🇩🇪 Alemão (Deutsch)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Seu Nível Atual (CEFR)</label>
+        <select id="cfgLevel">
+          <option value="A1">A1 — Iniciante (Frases simples e lentas)</option>
+          <option value="B1">B1 — Intermediário (Conversa natural)</option>
+          <option value="C1">C1 — Avançado (Gírias e fluência)</option>
+        </select>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+      <div class="field">
+        <label>Provedor de IA (Opcional — deixe vazio para Modo Demo Grátis)</label>
+        <select id="cfgProvider">
+          <option value="demo">Motor Local Inteligente (Grátis / Offline)</option>
+          <option value="gemini">Google Gemini API (Sua Chave)</option>
+          <option value="openai">OpenAI API (Sua Chave)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Chave de API (armazenada apenas no seu dispositivo)</label>
+        <input type="password" id="cfgApiKey" placeholder="Cole sua API Key aqui (opcional)" />
+      </div>
+      <div class="field">
+        <label>Modelo (para Gemini ou OpenAI)</label>
+        <input type="text" id="cfgModel" value="gemini-3.5-flash-lite" placeholder="Ex: gemini-3.5-flash-lite ou gpt-4o-mini" />
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button type="button" class="btn-primary" onclick="saveSettings()">Salvar</button>
+        <button type="button" class="pill" style="padding:10px 16px;" onclick="closeSettings()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Flashcard Modal -->
+  <div class="modal-backdrop" id="addCardModal">
+    <div class="modal">
+      <h2 style="margin-bottom:12px;">Criar Flashcard Personalizado</h2>
+      <div class="field">
+        <label>Frase ou Palavra no Idioma Alvo</label>
+        <input type="text" id="newCardFront" placeholder="Ex: Could I get the check?" />
+      </div>
+      <div class="field">
+        <label>Tradução / Significado em Português</label>
+        <input type="text" id="newCardBack" placeholder="Ex: Poderia me trazer a conta?" />
+      </div>
+      <div class="field">
+        <label>Exemplo ou Dica</label>
+        <input type="text" id="newCardEx" placeholder="Ex: Mais educado que 'give me the bill'" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-primary" onclick="saveCustomCard()">Adicionar ao SRS</button>
+        <button type="button" class="pill" style="padding:10px 16px;" onclick="document.getElementById('addCardModal').classList.remove('open')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  
+    <!-- First-Visit Onboarding Modal -->
+  <div class="modal-backdrop" id="onboardingModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">👋 Bem-vindo ao VozViva AI</h2>
+        <button type="button" class="pill" onclick="closeOnboarding()">✕</button>
+      </div>
+      <p class="subtext" style="margin-bottom:12px;">
+        Antes de começar, siga estes passos rápidos para o áudio e o microfone funcionarem perfeitamente:
+      </p>
+
+      <div class="pron-target-box" style="margin-bottom:10px;">
+        <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">1. O que habilitar no CELULAR e no navegador (não no app)</div>
+        <p class="subtext">
+          • <strong>Abra no Google Chrome:</strong> use o Chrome no celular para melhor suporte a voz e microfone.<br/>
+          • <strong>Permita o microfone:</strong> toque em <strong>Permitir</strong> quando o Chrome pedir acesso ao microfone.<br/>
+          • <strong>Volume e voz do aparelho:</strong> aumente o <strong>volume de mídia</strong> do celular. O app usa a síntese de voz do navegador e tem áudio de contingência automático se a voz nativa não estiver disponível.
+        </p>
+      </div>
+
+      <div class="pron-target-box" style="margin-bottom:14px;">
+        <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">2. Como usar o app no dia a dia</div>
+        <p class="subtext">
+          • <strong>Conversar:</strong> escolha uma missão, fale no 🎙️ ou digite e veja correções naturais.<br/>
+          • <strong>Sílabas &amp; Fala:</strong> pratique a pronúncia com sílaba tônica destacada e comparação palavra por palavra.<br/>
+          • <strong>Flashcards e Lab &amp; Tradutor:</strong> revise cards no ritmo SRS e traduza frases com leitura em voz alta.
+        </p>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="closeOnboarding()">Entendi, começar a usar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ======= DATABASE DE CONTEÚDO MULTILÍNGUE =======
+    const LANG_META = {
+      "en-US": {
+        flag: "🇺🇸 EN", name: "Inglês",
+        dict: {
+          "hello": "olá", "welcome": "bem-vindo", "would": "gostaria/iria", "like": "gostar",
+          "coffee": "café", "please": "por favor", "size": "tamanho", "small": "pequeno",
+          "medium": "médio", "large": "grande", "anything": "alguma coisa", "else": "mais",
+          "check": "conta / verificar", "reservation": "reserva", "name": "nome", "room": "quarto",
+          "quiet": "silencioso", "breakfast": "café da manhã", "passport": "passaporte",
+          "staying": "ficando/hospedado", "days": "dias", "experience": "experiência",
+          "strength": "ponto forte", "team": "equipe", "how": "como", "much": "quanto",
+          "today": "hoje", "sure": "com certeza", "here": "aqui", "you": "você", "are": "está/são",
+          "can": "posso/pode", "help": "ajudar", "what": "o que/qual", "for": "para",
+          "your": "seu/sua", "have": "ter", "great": "ótimo", "morning": "manhã"
+        },
+        scenarios: [
+          {
+            id: "cafe", icon: "☕", title: "Cafeteria em NY", desc: "Peça bebida, tamanho e pergunte o preço",
+            opener: "Hello! Welcome to Blue Note Café. What can I get for you today?",
+            openerPt: "Olá! Bem-vindo ao Blue Note Café. O que posso servir para você hoje?",
+            missions: [
+              { id: "order", text: "Pedir um café ou bebida", keywords: ["coffee", "latte", "tea", "espresso", "cappuccino", "water", "juice"] },
+              { id: "size", text: "Escolher o tamanho", keywords: ["small", "medium", "large", "big", "tall", "grande"] },
+              { id: "price", text: "Perguntar o valor ou pagar", keywords: ["much", "price", "cost", "pay", "card", "cash", "total"] }
+            ],
+            hints: ["I'd like a medium latte, please.", "How much is it?", "Can I pay by card?"]
+          },
+          {
+            id: "hotel", icon: "🏨", title: "Check-in no Hotel", desc: "Confirme reserva e horário do café",
+            opener: "Good afternoon! Welcome to Grand Horizon Hotel. Do you have a reservation?",
+            openerPt: "Boa tarde! Bem-vindo ao Grand Horizon Hotel. Você tem uma reserva?",
+            missions: [
+              { id: "confirm", text: "Confirmar sua reserva", keywords: ["yes", "reservation", "booked", "name", "under"] },
+              { id: "quiet", text: "Pedir quarto silencioso ou andar alto", keywords: ["quiet", "floor", "view", "silent", "nice"] },
+              { id: "breakfast", text: "Perguntar sobre café ou Wi-Fi", keywords: ["breakfast", "wifi", "wi-fi", "password", "time", "included"] }
+            ],
+            hints: ["Yes, I have a reservation under Alex.", "Could I have a quiet room?", "What time is breakfast?"]
+          },
+          {
+            id: "airport", icon: "✈️", title: "Imigração / Aeroporto", desc: "Explique sua viagem e estadia",
+            opener: "Next please. May I see your passport? What is the purpose of your visit?",
+            openerPt: "Próximo, por favor. Posso ver seu passaporte? Qual o motivo da sua visita?",
+            missions: [
+              { id: "purpose", text: "Dizer motivo da viagem", keywords: ["vacation", "tourism", "business", "work", "visit", "holiday", "travel"] },
+              { id: "duration", text: "Informar quantos dias fica", keywords: ["day", "days", "week", "weeks", "month", "until"] },
+              { id: "address", text: "Dizer onde vai se hospedar", keywords: ["hotel", "staying", "airbnb", "friend", "downtown"] }
+            ],
+            hints: ["Here is my passport. I'm here on vacation.", "I'm staying for ten days.", "I'm staying at a hotel downtown."]
+          },
+          {
+            id: "interview", icon: "💼", title: "Entrevista de Emprego", desc: "Fale de experiência e pontos fortes",
+            opener: "Thanks for joining! Tell me briefly about your background and why you want this role.",
+            openerPt: "Obrigado por participar! Fale brevemente da sua experiência e por que quer a vaga.",
+            missions: [
+              { id: "exp", text: "Citar sua experiência", keywords: ["year", "years", "worked", "experience", "developer", "manage", "project"] },
+              { id: "strength", text: "Destacar um ponto forte", keywords: ["fast", "learn", "team", "problem", "communication", "detail", "organized"] },
+              { id: "ask", text: "Fazer uma pergunta sobre a vaga", keywords: ["team", "culture", "next", "challenge", "expect", "day"] }
+            ],
+            hints: ["I have 3 years of experience in tech.", "My main strength is problem-solving.", "What does a typical day look like?"]
+          }
+        ],
+        starterCards: [
+          { id: "en1", front: "I'd like..., please.", back: "Eu gostaria de..., por favor.", example: "I'd like an iced coffee, please.", tag: "Cortesia" },
+          { id: "en2", front: "How much does it cost?", back: "Quanto custa isso?", example: "Excuse me, how much does this jacket cost?", tag: "Viagem" },
+          { id: "en3", front: "Could you repeat that more slowly?", back: "Poderia repetir mais devagar?", example: "Sorry, could you repeat that more slowly?", tag: "Sobrevivência" }
+        ],
+        grammar: [
+          {
+            title: "Pedidos Educados: 'I want' vs 'I'd like'",
+            explain: "Em inglês, dizer 'I want a coffee' soa seco ou impaciente para nativos. Use sempre 'I'd like' (eu gostaria) ou 'Could I get...' (eu poderia pegar...).",
+            q: "Qual opção soa mais natural em uma cafeteria nos EUA?",
+            opts: ["Give me one coffee.", "I'd like a medium coffee, please.", "I want coffee now."],
+            ans: 1
+          },
+          {
+            title: "Preposições sem sofrimento: IN / ON / AT",
+            explain: "Pense em um funil: IN = grande/geral (meses, cidades, anos). ON = superfície/dias específicos (on Monday, on the table). AT = ponto exato (at 8 PM, at the airport).",
+            q: "Complete: 'My flight leaves ___ 7:30 AM ___ Friday.'",
+            opts: ["in / at", "at / on", "on / in"],
+            ans: 1
+          }
+        ],
+        phrasesPt: {
+          "eu gostaria de pagar a conta, por favor": { target: "I'd like to pay the check, please.", tip: "Nos EUA usa-se muito 'check'; no Reino Unido, 'bill'." },
+          "onde fica o banheiro": { target: "Excuse me, where is the restroom?", tip: "'Restroom' é mais educado em locais públicos que 'toilet'." }
+        }
+      },
+      "es-ES": {
+        flag: "🇪🇸 ES", name: "Espanhol",
+        dict: { "hola": "olá", "café": "café", "por": "por", "favor": "favor", "grande": "grande", "cuánto": "quanto", "cuesta": "custa", "reserva": "reserva", "habitación": "quarto" },
+        scenarios: [
+          {
+            id: "cafe", icon: "☕", title: "Cafetería en Madrid", desc: "Peça café, tamanho e a conta",
+            opener: "¡Hola! Bienvenido. ¿Qué te pongo hoy?",
+            openerPt: "Olá! Bem-vindo. O que te sirvo hoje?",
+            missions: [
+              { id: "order", text: "Pedir bebida", keywords: ["café", "cortado", "té", "agua", "zumo"] },
+              { id: "size", text: "Indicar tamanho ou leite", keywords: ["grande", "pequeño", "mediano", "leche", "solo"] },
+              { id: "price", text: "Pedir a conta", keywords: ["cuánto", "cuenta", "pagar", "tarjeta", "efectivo"] }
+            ],
+            hints: ["Quisiera un café con leche grande, por favor.", "¿Cuánto es?", "¿Puedo pagar con tarjeta?"]
+          },
+          {
+            id: "hotel", icon: "🏨", title: "Hotel en Barcelona", desc: "Check-in e café da manhã",
+            opener: "¡Buenas tardes! ¿Tiene usted una reserva con nosotros?",
+            openerPt: "Boa tarde! O senhor(a) tem uma reserva conosco?",
+            missions: [
+              { id: "confirm", text: "Confirmar reserva", keywords: ["sí", "reserva", "nombre", "tengo"] },
+              { id: "quiet", text: "Pedir quarto tranquilo", keywords: ["tranquila", "silenciosa", "piso", "vista"] },
+              { id: "breakfast", text: "Perguntar do desayuno", keywords: ["desayuno", "hora", "wifi", "incluido"] }
+            ],
+            hints: ["Sí, tengo una reserva a nombre de Alex.", "¿Tiene una habitación tranquila?", "¿A qué hora es el desayuno?"]
+          }
+        ],
+        starterCards: [
+          { id: "es1", front: "Quisiera..., por favor.", back: "Eu gostaria de..., por favor.", example: "Quisiera una mesa para dos, por favor.", tag: "Cortesia" },
+          { id: "es2", front: "¿Me trae la cuenta?", back: "Pode me trazer a conta?", example: "Disculpe, ¿me trae la cuenta?", tag: "Restaurante" }
+        ],
+        grammar: [
+          {
+            title: "Cuidado com o 'Falso Amigo': Embaraçada vs Embarazada",
+            explain: "Em espanhol, 'estar embarazada' significa estar grávida! Para dizer com vergonha/sem graça, use 'avergonzado/a' ou 'con pena'.",
+            q: "Como dizer 'Fiquei com vergonha' corretamente?",
+            opts: ["Estuve embarazado.", "Me dio vergüenza.", "Estoy exquisito."],
+            ans: 1
+          }
+        ],
+        phrasesPt: {
+          "eu gostaria de pagar a conta, por favor": { target: "Quisiera pagar la cuenta, por favor.", tip: "Você também pode dizer '¿Me cobra, por favor?'." }
+        }
+      },
+      "fr-FR": {
+        flag: "🇫🇷 FR", name: "Francês",
+        dict: { "bonjour": "olá", "café": "café", "merci": "obrigado", "combien": "quanto", "chambre": "quarto" },
+        scenarios: [
+          {
+            id: "cafe", icon: "🥐", title: "Boulangerie em Paris", desc: "Peça croissant, café e pague",
+            opener: "Bonjour ! Bienvenue. Qu'est-ce que je vous sers aujourd'hui ?",
+            openerPt: "Olá! Bem-vindo. O que lhe sirvo hoje?",
+            missions: [
+              { id: "order", text: "Pedir café ou croissant", keywords: ["café", "croissant", "thé", "pain", "eau"] },
+              { id: "polite", text: "Usar 'Je voudrais' + 'S'il vous plaît'", keywords: ["voudrais", "plaît", "merci"] },
+              { id: "price", text: "Perguntar o preço", keywords: ["combien", "payer", "carte", "addition"] }
+            ],
+            hints: ["Bonjour, je voudrais un café crème, s'il vous plaît.", "C'est combien ?", "Je peux payer par carte ?"]
+          }
+        ],
+        starterCards: [
+          { id: "fr1", front: "Je voudrais..., s'il vous plaît.", back: "Eu gostaria de..., por favor.", example: "Je voudrais un croissant, s'il vous plaît.", tag: "Cortesia" }
+        ],
+        grammar: [
+          {
+            title: "A regra de ouro na França: Sempre comece com 'Bonjour'",
+            explain: "Entrar numa loja e ir direto ao pedido soa muito rude na França. Sempre diga 'Bonjour' primeiro, depois use 'Je voudrais...' (Eu gostaria).",
+            q: "Qual a forma mais educada de pedir um café?",
+            opts: ["Je veux un café.", "Bonjour, je voudrais un café, s'il vous plaît.", "Donne-moi café."],
+            ans: 1
+          }
+        ],
+        phrasesPt: {}
+      },
+      "de-DE": {
+        flag: "🇩🇪 DE", name: "Alemão",
+        dict: { "hallo": "olá", "kaffee": "café", "bitte": "por favor", "danke": "obrigado" },
+        scenarios: [
+          {
+            id: "cafe", icon: "🥨", title: "Café em Berlim", desc: "Faça seu pedido em alemão",
+            opener: "Hallo! Was möchten Sie heute bestellen?",
+            openerPt: "Olá! O que você gostaria de pedir hoje?",
+            missions: [
+              { id: "order", text: "Pedir café ou chá", keywords: ["kaffee", "tee", "wasser", "cappuccino"] },
+              { id: "size", text: "Escolher tamanho", keywords: ["groß", "klein", "mittel"] },
+              { id: "price", text: "Pedir para pagar", keywords: ["zahlen", "kostet", "karte", "bitte"] }
+            ],
+            hints: ["Ich möchte einen großen Kaffee, bitte.", "Was kostet das?", "Kann ich mit Karte zahlen?"]
+          }
+        ],
+        starterCards: [
+          { id: "de1", front: "Ich möchte..., bitte.", back: "Eu gostaria de..., por favor.", example: "Ich möchte einen Kaffee, bitte.", tag: "Cortesia" }
+        ],
+        grammar: [
+          {
+            title: "Formal vs Informal: Sie vs Du",
+            explain: "Com atendentes, desconhecidos e no trabalho na Alemanha, use 'Sie' (senhor/senhora). Com amigos e família, use 'du'.",
+            q: "Como perguntar a um garçom se pode pagar?",
+            opts: ["Kannst du zahlen?", "Kann ich bitte zahlen?", "Ich wollen zahlen."],
+            ans: 1
+          }
+        ],
+        phrasesPt: {}
+      }
+    };
+
+    // ======= MOTOR FONÉTICO & DIVISÃO SILÁBICA =======
+    const PHONETIC_LEXICON = {
+      "would": { syl: ["WOULD"], tip: "Pronuncia-se 'uúd' (o 'l' é mudo)." },
+      "could": { syl: ["COULD"], tip: "Pronuncia-se 'cúd' (o 'l' é mudo)." },
+      "should": { syl: ["SHOULD"], tip: "Pronuncia-se 'xúd' (o 'l' é mudo)." },
+      "coffee": { syl: ["COF", "fee"], tip: "Tônica na 1ª sílaba ('CÓ-fi'), não no final." },
+      "latte": { syl: ["LA", "tte"], tip: "Tônica na 1ª sílaba ('LÁ-tei')." },
+      "cappuccino": { syl: ["cap", "pu", "CCI", "no"], tip: "Tônica na penúltima sílaba ('ca-pu-TCHÍ-nou')." },
+      "espresso": { syl: ["es", "PRES", "so"], tip: "Pronuncia-se 'es-PRÉS-sou' (com 's', não 'x')." },
+      "medium": { syl: ["ME", "di", "um"], tip: "Tônica no início ('MÍ-di-âm')." },
+      "please": { syl: ["PLEASE"], tip: "Som de 'plíiz' com 'z' suave no final, sem vogal extra." },
+      "reservation": { syl: ["re", "ser", "VA", "tion"], tip: "Terminação '-tion' soa como 'xân' ('re-zêr-VÊI-xân')." },
+      "quiet": { syl: ["QUI", "et"], tip: "Duas sílabas: 'CUÁI-êt'." },
+      "breakfast": { syl: ["BREAK", "fast"], tip: "Soa 'BRÉK-fâst' (não 'brêik')." },
+      "passport": { syl: ["PASS", "port"], tip: "Tônica na 1ª sílaba ('PÉS-pórt')." },
+      "vacation": { syl: ["va", "CA", "tion"], tip: "Tônica em 'CA' ('vei-KÊI-xân')." },
+      "experience": { syl: ["ex", "PE", "ri", "ence"], tip: "Tônica na 2ª sílaba ('iks-PÍ-ri-êns')." },
+      "strength": { syl: ["STRENGTH"], tip: "Uma sílaba só; termine encostando a língua nos dentes no 'th'." },
+      "typical": { syl: ["TYP", "i", "cal"], tip: "Tônica na 1ª sílaba ('TÍ-pi-câl')." },
+      "through": { syl: ["THROUGH"], tip: "Soa 'thrú' ('gh' mudo + língua entre os dentes no 'th')." },
+      "though": { syl: ["THOUGH"], tip: "Soa 'dhôu' ('gh' mudo)." },
+      "thought": { syl: ["THOUGHT"], tip: "Soa 'thót' ('gh' mudo)." },
+      "quisiera": { syl: ["qui", "SIE", "ra"], tip: "Tônica em 'SIE' ('ki-SIÊ-ra'), 'qu' soa como 'k'." },
+      "habitación": { syl: ["ha", "bi", "ta", "CIÓN"], tip: "O 'h' é mudo e a tônica cai na última sílaba ('a-bi-ta-SIÓN')." },
+      "desayuno": { syl: ["de", "sa", "YU", "no"], tip: "O 'y' soa como 'dj/i' suave ('de-sa-IÚ-no')." },
+      "voudrais": { syl: ["vou", "DRAIS"], tip: "Pronuncia-se 'vu-DRÉ' (o 's' final é mudo)." },
+      "croissant": { syl: ["crois", "SANT"], tip: "Soa 'crua-SÃ' (o 't' final não é pronunciado)." },
+      "möchte": { syl: ["MÖCH", "te"], tip: "'ö' com lábios arredondados dizendo 'ê', e 'ch' suave no céu da boca." }
+    };
+
+    function splitWordSyllables(word, lang) {
+      const clean = word.toLowerCase().replace(/[^a-záàâãéêíóôõúüçñöäß]/gi, "");
+      if (!clean) return [word];
+      if (PHONETIC_LEXICON[clean]) return PHONETIC_LEXICON[clean].syl;
+
+      const vowelRe = /[aeiouyáàâãéêíóôõúüöäß]+/gi;
+      const matches = [...clean.matchAll(vowelRe)];
+      if (matches.length <= 1) return [word.toUpperCase()];
+
+      let effectiveMatches = matches;
+      if ((lang === "en-US" || lang === "fr-FR") && clean.endsWith("e") && !clean.endsWith("ee") && !clean.endsWith("le") && matches.length > 1) {
+        effectiveMatches = matches.slice(0, -1);
+      }
+      if (effectiveMatches.length <= 1) return [word.toUpperCase()];
+
+      const syllables = [];
+      let start = 0;
+      for (let i = 0; i < effectiveMatches.length - 1; i++) {
+        const currEnd = effectiveMatches[i].index + effectiveMatches[i][0].length;
+        const nextStart = effectiveMatches[i + 1].index;
+        const clusterLen = nextStart - currEnd;
+        const cut = clusterLen <= 1 ? currEnd : currEnd + Math.floor(clusterLen / 2);
+        syllables.push(clean.slice(start, cut));
+        start = cut;
+      }
+      syllables.push(clean.slice(start));
+
+      let stressIdx = 0;
+      if (lang === "fr-FR") {
+        stressIdx = syllables.length - 1;
+      } else if (lang === "es-ES") {
+        const accentedIdx = syllables.findIndex(s => /[áéíóú]/.test(s));
+        if (accentedIdx !== -1) stressIdx = accentedIdx;
+        else stressIdx = /[aeiouns]$/.test(clean) ? Math.max(0, syllables.length - 2) : syllables.length - 1;
+      } else {
+        if (/(tion|sion|ic|ical|ity)$/.test(clean) && syllables.length >= 2) {
+          stressIdx = syllables.length - 2;
+        } else {
+          stressIdx = 0;
+        }
+      }
+
+      return syllables.map((s, idx) => (idx === stressIdx ? s.toUpperCase() : s.toLowerCase()));
+    }
+
+    function analyzePhonetics(phrase, lang) {
+      const rawTokens = String(phrase || "").trim().split(/\s+/).filter(Boolean);
+      const tips = new Set();
+
+      const syllabifiedWords = rawTokens.map(tok => {
+        const clean = tok.toLowerCase().replace(/[^a-záàâãéêíóôõúüçñöäß]/gi, "");
+        if (!clean) return esc(tok);
+
+        if (PHONETIC_LEXICON[clean]) {
+          tips.add(`<strong>${esc(clean)}</strong>: ${esc(PHONETIC_LEXICON[clean].tip)}`);
+        }
+
+        if (lang === "en-US") {
+          if (/th/.test(clean)) tips.add("<strong>th</strong>: coloque a ponta da língua levemente entre os dentes (sem som de 'f' ou 't').");
+          if (/^r/.test(clean)) tips.add("<strong>r inicial</strong>: enrole a língua para trás sem vibrar na garganta.");
+          if (/(ed)$/.test(clean) && clean.length > 3) tips.add("<strong>-ed final</strong>: geralmente não forma sílaba extra (ex.: 'worked' soa 'uôrkt').");
+          if (/tion$/.test(clean)) tips.add("<strong>-tion</strong>: pronuncia-se como 'xân' átono.");
+        } else if (lang === "es-ES") {
+          if (/rr/.test(clean) || /^r/.test(clean)) tips.add("<strong>r / rr</strong>: vibre a ponta da língua no céu da boca (nunca na garganta).");
+          if (/ll|y/.test(clean)) tips.add("<strong>ll / y</strong>: som próximo de 'lh' ou 'dj' suave.");
+          if (/j|ge|gi/.test(clean)) tips.add("<strong>j / ge / gi</strong>: som forte soprado na garganta (como 'rr' em 'carro').");
+        } else if (lang === "fr-FR") {
+          if (/ou/.test(clean)) tips.add("<strong>ou</strong>: pronuncia-se sempre com som de 'u' fechado.");
+          if (/oi/.test(clean)) tips.add("<strong>oi</strong>: pronuncia-se 'uá' (ex.: 'moi' = 'muá').");
+          if (/[tsxd]$/.test(clean) && clean.length > 2) tips.add("<strong>Consoante final</strong>: em francês, 's, t, d, x' finais costumam ser mudos.");
+        } else if (lang === "de-DE") {
+          if (/sch/.test(clean)) tips.add("<strong>sch</strong>: pronuncia-se como 'x' de 'xícara'.");
+          if (/ei/.test(clean)) tips.add("<strong>ei</strong>: pronuncia-se 'ái' (ex.: 'mein' = 'máin').");
+          if (/ie/.test(clean)) tips.add("<strong>ie</strong>: pronuncia-se 'í' longo (ex.: 'Sie' = 'zí').");
+        }
+
+        const syls = splitWordSyllables(tok, lang);
+        return syls
+          .map(part => (part === part.toUpperCase() && /[A-ZÁÀÂÃÉÊÍÓÔÕÚÜÇÑÖÄ]/.test(part)
+            ? `<span class="syllable-stress">${esc(part)}</span>`
+            : esc(part)))
+          .join("-");
+      });
+
+      if (tips.size === 0) {
+        tips.add("Mantenha o ritmo nas sílabas em <strong>MAIÚSCULAS</strong> e reduza levemente as sílabas átonas.");
+      }
+
+      return {
+        syllableHtml: syllabifiedWords.join(" &nbsp;•&nbsp; "),
+        tipsList: Array.from(tips).slice(0, 3)
+      };
+    }
+
+    function renderPhoneticGuideHtml(phrase, lang) {
+      if (!phrase) return "";
+      const { syllableHtml, tipsList } = analyzePhonetics(phrase, lang);
+      return `
+        <div class="phonetic-box">
+          <div style="font-size:0.7rem; color:var(--muted); margin-bottom:3px;">🔤 Divisão silábica (tônica em destaque):</div>
+          <div class="syllable-line">${syllableHtml}</div>
+          <ul class="phonetic-tips-list">
+            ${tipsList.map(t => `<li>${t}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    // ======= ESTADO GLOBAL PERSISTENTE =======
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getYesterdayKey() {
+      const yest = new Date(Date.now() - 86400000);
+      const y = yest.getFullYear();
+      const m = String(yest.getMonth() + 1).padStart(2, "0");
+      const d = String(yest.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    const DEFAULT_STATE = {
+      lang: "en-US",
+      level: "B1",
+      provider: "demo",
+      apiKey: "",
+      model: "gemini-3.5-flash-lite",
+      xp: 0,
+      totalXp: 0,
+      lastActiveDate: getTodayKey(),
+      streak: 1,
+      bestStreak: 1,
+      phrasesSpoken: 0,
+      mistakesSaved: 0,
+      dailyStats: {
+        date: getTodayKey(),
+        roleplayMsgs: 0,
+        srsReviewed: 0,
+        pronPracticed: 0,
+        bonusClaimed: false
+      },
+      flashcards: [],
+      initializedLangs: {}
+    };
+
+    let state = loadState();
+    let activeScenario = null;
+    let chatHistory = [];
+    let completedMissions = new Set();
+    let recognition = null;
+    let isRecording = false;
+    let currentCardIndex = 0;
+    let cardFlipped = false;
+    let deckTagFilter = "ALL";
+    let pronTargetText = "";
+    let pronRecognition = null;
+    let isPronRecording = false;
+    let fallbackAudioPlayer = null;
+
+    function syncDailyProgress() {
+      const today = getTodayKey();
+      if (state.lastActiveDate !== today) {
+        if (state.lastActiveDate === getYesterdayKey()) {
+          state.streak = (state.streak || 0) + 1;
+        } else {
+          state.streak = 1;
+        }
+        state.bestStreak = Math.max(state.bestStreak || 1, state.streak);
+        state.xp = 0;
+        state.lastActiveDate = today;
+      }
+      if (!state.dailyStats || state.dailyStats.date !== today) {
+        state.dailyStats = {
+          date: today,
+          roleplayMsgs: 0,
+          srsReviewed: 0,
+          pronPracticed: 0,
+          bonusClaimed: false
+        };
+      }
+    }
+
+    function awardXp(amount) {
+      syncDailyProgress();
+      state.xp += amount;
+      state.totalXp = (state.totalXp || 0) + amount;
+    }
+
+    function trackDailyQuest(metricKey) {
+      syncDailyProgress();
+      state.dailyStats[metricKey] = (state.dailyStats[metricKey] || 0) + 1;
+
+      const allDone =
+        state.dailyStats.roleplayMsgs >= 3 &&
+        state.dailyStats.srsReviewed >= 3 &&
+        state.dailyStats.pronPracticed >= 1;
+
+      if (allDone && !state.dailyStats.bonusClaimed) {
+        state.dailyStats.bonusClaimed = true;
+        state.xp += 30;
+        state.totalXp = (state.totalXp || 0) + 30;
+        showToast("🏆 Ciclo Diário 100% completo! +30 XP de bônus!");
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("vozviva_state_v1");
+        const parsed = raw ? { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) } : structuredClone(DEFAULT_STATE);
+        parsed.bestStreak = Math.max(parsed.bestStreak || 1, parsed.streak || 1);
+        parsed.totalXp = Math.max(parsed.totalXp || 0, parsed.xp || 0);
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("vozviva_state_v1", JSON.stringify(state));
+      renderHubStats();
+    }
+
+    function ensureStarterCards() {
+      if (!state.initializedLangs[state.lang]) {
+        const starters = (LANG_META[state.lang].starterCards || []).map(c => ({
+          ...c,
+          lang: state.lang,
+          interval: 0,
+          reps: 0,
+          lapses: 0,
+          nextReview: Date.now()
+        }));
+        state.flashcards.push(...starters);
+        state.initializedLangs[state.lang] = true;
+        saveState();
+      }
+    }
+
+    // ======= UTILITÁRIOS & ÁUDIO (COM FALLBACK) =======
+    function esc(str) {
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function playFallbackAudio(text) {
+      try {
+        if (fallbackAudioPlayer) {
+          fallbackAudioPlayer.pause();
+          fallbackAudioPlayer = null;
+        }
+        const tl = encodeURIComponent((state.lang || "en-US").split("-")[0]);
+        const q = encodeURIComponent(String(text || "").slice(0, 200));
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${q}`;
+        const audio = new Audio(url);
+        fallbackAudioPlayer = audio;
+        audio.play().catch(() => {
+          showToast("Áudio indisponível neste preview. Abra no Chrome para voz nativa.");
+        });
+      } catch {
+        showToast("Áudio indisponível neste preview. Abra no Chrome para voz nativa.");
+      }
+    }
+
+        function speakText(text, rate = 1.0) {
+      const cleanText = String(text || "").trim();
+      if (!cleanText) return;
+
+      const hasSpeechSynth =
+        "speechSynthesis" in window &&
+        typeof window.SpeechSynthesisUtterance === "function";
+
+      if (hasSpeechSynth) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = state.lang;
+          utter.rate = rate;
+
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const langPrefix = state.lang.split("-")[0].toLowerCase();
+          const match = voices.find(v => (v.lang || "").toLowerCase().startsWith(langPrefix));
+          if (match) utter.voice = match;
+
+          let fallbackTriggered = false;
+          utter.onerror = () => {
+            if (!fallbackTriggered) {
+              fallbackTriggered = true;
+              playFallbackAudio(cleanText);
+            }
+          };
+
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (_) {
+          playFallbackAudio(cleanText);
+          return;
+        }
+      }
+
+      playFallbackAudio(cleanText);
+    }
+
+
+    function normalizeWords(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/['’]d\b/g, " would")
+        .replace(/['’]m\b/g, " am")
+        .replace(/['’]re\b/g, " are")
+        .replace(/['’]s\b/g, " is")
+        .replace(/['’]ll\b/g, " will")
+        .replace(/['’]ve\b/g, " have")
+        .replace(/n['’]t\b/g, " not")
+        .replace(/[^a-z0-9áàâãéêíóôõúüçñöäß\s]/gi, " ")
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function evaluateSpeechMatch(spokenText, targetText) {
+      const targetWords = normalizeWords(targetText);
+      const spokenWords = normalizeWords(spokenText);
+
+      if (targetWords.length === 0) {
+        return { score: 100, tokens: [] };
+      }
+
+      const spokenPool = [...spokenWords];
+      let matchedCount = 0;
+
+      const tokens = targetWords.map(word => {
+        const idx = spokenPool.indexOf(word);
+        if (idx !== -1) {
+          spokenPool.splice(idx, 1);
+          matchedCount++;
+          return { word, matched: true };
+        }
+        return { word, matched: false };
+      });
+
+      const score = Math.round((matchedCount / targetWords.length) * 100);
+      return { score, tokens };
+    }
+
+    function renderSpeechComparisonHtml(spokenText, targetText, wasVoiceInput) {
+      if (!targetText) return "";
+      const { score, tokens } = evaluateSpeechMatch(spokenText, targetText);
+      if (tokens.length === 0) return "";
+
+      const chipsHtml = tokens
+        .map(t => `<span class="diff-chip ${t.matched ? "match" : "miss"}">${esc(t.word)}</span>`)
+        .join("");
+
+      const modeLabel = wasVoiceInput ? "🎙️ Fala avaliada" : "⌨️ Texto avaliado";
+
+      return `
+        <div class="speech-meter">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-size:0.72rem; color:var(--muted);">${modeLabel}</span>
+            <span class="speech-score-pill">Correspondência: ${score}%</span>
+          </div>
+          <div class="word-diff-list">${chipsHtml}</div>
+        </div>
+      `;
+    }
+
+    // ======= NAVEGAÇÃO =======
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-item").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+
+      const mainScroll = document.getElementById("mainScroll");
+      const rpView = document.getElementById("view-roleplay");
+
+      if (tab === "roleplay") {
+        mainScroll.style.display = "none";
+        rpView.classList.add("active");
+        if (!activeScenario) startScenario(LANG_META[state.lang].scenarios[0].id);
+      } else {
+        stopMicIfActive();
+        rpView.classList.remove("active");
+        mainScroll.style.display = "block";
+        document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+        document.getElementById("view-" + tab).classList.add("active");
+        if (tab === "vocab") renderSRS();
+        if (tab === "grammar") renderGrammar();
+      }
+    }
+
+    // ======= HUB & CENÁRIOS =======
+    function renderHubStats() {
+      const meta = LANG_META[state.lang];
+      const rank = Math.floor((state.totalXp || 0) / 150) + 1;
+      document.getElementById("langPill").textContent = meta.flag;
+      document.getElementById("globalRankLabel").textContent = `Nível ${rank} (${state.totalXp || 0} XP)`;
+      document.getElementById("levelBadge").textContent = "CEFR " + state.level;
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("bestStreakCount").textContent = state.bestStreak || state.streak;
+      document.getElementById("xpLabel").textContent = `${state.xp} / 100 XP hoje`;
+      document.getElementById("dailyGoalBar").style.width = `${Math.min(100, state.xp)}%`;
+      document.getElementById("statPhrases").textContent = state.phrasesSpoken;
+      document.getElementById("statMistakesFixed").textContent = state.mistakesSaved;
+
+      const langCards = state.flashcards.filter(c => c.lang === state.lang);
+      const due = langCards.filter(c => c.nextReview <= Date.now()).length;
+      const mastered = langCards.filter(c => (c.interval || 0) >= 7).length;
+      document.getElementById("statCardsDue").textContent = due;
+      document.getElementById("statMastered").textContent = mastered;
+
+      const modeLbl = state.provider !== "demo" && state.apiKey
+        ? `IA Real (${state.provider.toUpperCase()}) • Sem Anúncios`
+        : "Modo Demo Ativo • Sem Anúncios";
+      document.getElementById("headerModeLabel").textContent = modeLbl;
+
+      renderDailyQuests();
+    }
+
+    function renderDailyQuests() {
+      const listEl = document.getElementById("dailyQuestsList");
+      const statusEl = document.getElementById("questBonusStatus");
+      if (!listEl) return;
+
+      const ds = state.dailyStats || { roleplayMsgs: 0, srsReviewed: 0, pronPracticed: 0, bonusClaimed: false };
+      const quests = [
+        { label: "🗣️ Falar 3 frases no Roleplay", cur: Math.min(3, ds.roleplayMsgs || 0), max: 3 },
+        { label: "🧠 Revisar 3 Flashcards SRS", cur: Math.min(3, ds.srsReviewed || 0), max: 3 },
+        { label: "🎯 Concluir 1 treino de pronúncia", cur: Math.min(1, ds.pronPracticed || 0), max: 1 }
+      ];
+
+      if (statusEl) {
+        statusEl.textContent = ds.bonusClaimed ? "✅ Bônus +30 XP resgatado!" : "Complete para +30 XP";
+      }
+
+      listEl.innerHTML = quests.map(q => {
+        const done = q.cur >= q.max;
+        return `
+          <div class="quest-item ${done ? "done" : ""}">
+            <span>${done ? "✅" : "⭕"} ${q.label}</span>
+            <span class="quest-progress-pill">${q.cur}/${q.max}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderScenarios() {
+      const grid = document.getElementById("scenarioGrid");
+      const scenarios = LANG_META[state.lang].scenarios;
+      grid.innerHTML = scenarios.map(s => `
+        <button type="button" class="scenario-card" onclick="startScenario('${s.id}')">
+          <span class="scenario-icon">${s.icon}</span>
+          <div class="scenario-title">${esc(s.title)}</div>
+          <div class="scenario-meta">${esc(s.desc)}</div>
+        </button>
+      `).join("");
+    }
+
+    // ======= ROLEPLAY ENGINE =======
+    function startScenario(id) {
+      const scenarios = LANG_META[state.lang].scenarios;
+      activeScenario = scenarios.find(s => s.id === id) || scenarios[0];
+      completedMissions = new Set();
+      chatHistory = [];
+
+      document.getElementById("rpTitle").textContent = `${activeScenario.icon} ${activeScenario.title}`;
+      document.getElementById("chatMessages").innerHTML = "";
+      renderMissions();
+      renderHints();
+
+      switchTab("roleplay");
+      appendAiMessage(activeScenario.opener, activeScenario.openerPt);
+      speakText(activeScenario.opener, state.level === "A1" ? 0.85 : 1.0);
+    }
+
+    function renderMissions() {
+      const list = document.getElementById("missionList");
+      list.innerHTML = activeScenario.missions.map(m => {
+        const done = completedMissions.has(m.id);
+        return `<span class="mission-chip ${done ? "done" : ""}">${done ? "✅" : "⭕"} ${esc(m.text)}</span>`;
+      }).join("");
+    }
+
+    function renderHints() {
+      const bar = document.getElementById("hintBar");
+      bar.innerHTML = activeScenario.hints.map(h =>
+        `<button type="button" class="hint-chip" onclick="useHint(this)">💡 ${esc(h)}</button>`
+      ).join("");
+    }
+
+    function useHint(btn) {
+      const text = btn.textContent.replace(/^💡\s*/, "");
+      const input = document.getElementById("chatInput");
+      input.value = text;
+      input.focus();
+    }
+
+    function tokenizeMessage(text) {
+      return text.split(/(\s+)/).map(part => {
+        if (/^\s+$/.test(part) || !part) return part;
+        const clean = part.replace(/[.,!?;:"'()¡¿]/g, "").toLowerCase();
+        if (!clean) return esc(part);
+        return `<span class="word-token" data-word="${esc(clean)}">${esc(part)}</span>`;
+      }).join("");
+    }
+
+    function appendAiMessage(text, translationPt) {
+      const container = document.getElementById("chatMessages");
+      const wrap = document.createElement("div");
+      wrap.className = "msg-wrap ai";
+      const safeId = "tr_" + Math.random().toString(36).slice(2, 8);
+
+      wrap.innerHTML = `
+        <div class="msg-bubble">${tokenizeMessage(text)}</div>
+        <div class="msg-tools">
+          <button type="button" class="tool-btn" data-speak="${esc(text)}" data-rate="1">🔊 Ouvir</button>
+          <button type="button" class="tool-btn" data-speak="${esc(text)}" data-rate="0.72">🐢 0.75x</button>
+          <button type="button" class="tool-btn" data-toggle="${safeId}">🇧🇷 Traduzir</button>
+          <button type="button" class="tool-btn" data-practice="${esc(text)}">🎯 Sílabas & Fala</button>
+        </div>
+        <div class="translation-box" id="${safeId}">${esc(translationPt || "Tradução contextual indisponível.")}</div>
+      `;
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+      chatHistory.push({ role: "assistant", content: text });
+    }
+
+    function appendUserMessage(text, feedback, wasVoiceInput = false) {
+      const container = document.getElementById("chatMessages");
+      const wrap = document.createElement("div");
+      wrap.className = "msg-wrap user";
+
+      let fbHtml = "";
+      if (feedback) {
+        const referencePhrase = feedback.hasError && feedback.corrected ? feedback.corrected : text;
+        const speechCompHtml = renderSpeechComparisonHtml(text, referencePhrase, wasVoiceInput);
+
+        if (feedback.hasError) {
+          fbHtml = `
+            <div class="feedback-card">
+              <div class="feedback-title">
+                <span style="color:var(--warning);">✨ Como um nativo diria:</span>
+              </div>
+              <div style="font-weight:600; color:#fff; margin-bottom:4px;">"${esc(feedback.corrected)}"</div>
+              <div style="color:#cbd5e1; line-height:1.35;">${esc(feedback.explanation)}</div>
+              ${speechCompHtml}
+              <div class="card-actions-row">
+                <button type="button" class="tool-btn" data-practice="${esc(feedback.corrected)}">🎯 Sílabas & Pronúncia</button>
+                ${wasVoiceInput ? `<button type="button" class="tool-btn" data-speak="${esc(text)}" data-rate="0.95">🗣️ Ouvir minha fala</button>` : ""}
+                <button type="button" class="save-srs-btn" data-front="${esc(feedback.corrected)}" data-back="${esc(feedback.ptMeaning || text)}" data-ex="${esc(feedback.explanation)}">
+                  + Salvar correção nos Flashcards
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          fbHtml = `
+            <div class="feedback-card perfect">
+              <div class="feedback-title">
+                <span style="color:var(--accent);">✅ Excelente naturalidade!</span>
+              </div>
+              <div style="color:#cbd5e1;">${esc(feedback.explanation || "Frase clara e natural para o contexto.")}</div>
+              ${speechCompHtml}
+              <div class="card-actions-row">
+                <button type="button" class="tool-btn" data-practice="${esc(text)}">🎯 Sílabas & Pronúncia</button>
+                ${wasVoiceInput ? `<button type="button" class="tool-btn" data-speak="${esc(text)}" data-rate="0.95">🗣️ Ouvir minha fala</button>` : ""}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      wrap.innerHTML = `<div class="msg-bubble">${esc(text)}</div>${fbHtml}`;
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+      chatHistory.push({ role: "user", content: text });
+    }
+
+    document.getElementById("chatMessages").addEventListener("click", (e) => {
+      const wordEl = e.target.closest(".word-token");
+      if (wordEl) {
+        const w = wordEl.dataset.word;
+        const dict = LANG_META[state.lang].dict || {};
+        const meaning = dict[w] || "Toque em 'Traduzir' abaixo para frase completa";
+        const sylPreview = splitWordSyllables(w, state.lang).join("-");
+        speakText(w, 0.85);
+        showToast(`🔊 ${sylPreview} → ${meaning}`);
+        return;
+      }
+
+      const practiceBtn = e.target.closest("[data-practice]");
+      if (practiceBtn) {
+        openPronModal(practiceBtn.dataset.practice);
+        return;
+      }
+
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        speakText(speakBtn.dataset.speak, parseFloat(speakBtn.dataset.rate || "1"));
+        return;
+      }
+
+      const togBtn = e.target.closest("[data-toggle]");
+      if (togBtn) {
+        document.getElementById(togBtn.dataset.toggle)?.classList.toggle("open");
+        return;
+      }
+
+      const srsBtn = e.target.closest(".save-srs-btn");
+      if (srsBtn && !srsBtn.classList.contains("saved")) {
+        state.flashcards.unshift({
+          id: "err_" + Date.now(),
+          lang: state.lang,
+          front: srsBtn.dataset.front,
+          back: srsBtn.dataset.back,
+          example: srsBtn.dataset.ex,
+          tag: "Salvo do Erro",
+          interval: 0,
+          reps: 0,
+          lapses: 0,
+          nextReview: Date.now()
+        });
+        state.mistakesSaved += 1;
+        awardXp(10);
+        saveState();
+        srsBtn.classList.add("saved");
+        srsBtn.textContent = "✓ Salvo no seu Deck SRS!";
+        showToast("+10 XP! Card adicionado à sua revisão.");
+      }
+    });
+
+    async function sendMessage(wasVoiceInput = false) {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      syncDailyProgress();
+
+      const lower = text.toLowerCase();
+      activeScenario.missions.forEach(m => {
+        if (m.keywords.some(k => lower.includes(k))) {
+          completedMissions.add(m.id);
+        }
+      });
+
+      let result;
+      if (state.provider !== "demo" && state.apiKey) {
+        try {
+          showToast("Tutor pensando...");
+          result = await callRealAI(text);
+        } catch (err) {
+          console.error(err);
+          showToast("Erro na API. Usando motor local de backup.");
+          result = runLocalDemoTutor(text);
+        }
+      } else {
+        result = runLocalDemoTutor(text);
+      }
+
+      if (Array.isArray(result.completedObjectives)) {
+        result.completedObjectives.forEach(id => completedMissions.add(id));
+      }
+
+      appendUserMessage(text, result.feedback, wasVoiceInput);
+      renderMissions();
+
+      state.phrasesSpoken += 1;
+      awardXp(15);
+      trackDailyQuest("roleplayMsgs");
+      saveState();
+
+      setTimeout(() => {
+        appendAiMessage(result.reply, result.translation);
+        speakText(result.reply, state.level === "A1" ? 0.85 : 1.0);
+        if (completedMissions.size === activeScenario.missions.length) {
+          showToast("🎉 Missão 100% concluída! +25 XP bônus!");
+          awardXp(25);
+          saveState();
+        }
+      }, 350);
+    }
+
+    // ======= MOTOR DEMO INTELIGENTE (SEM API) =======
+    function runLocalDemoTutor(text) {
+      const lower = text.toLowerCase().trim();
+      let feedback = { hasError: false, explanation: "Boa estrutura! Continuamos." };
+
+      if (state.lang === "en-US") {
+        if (/\bi want\b/.test(lower) && !lower.includes("want to know")) {
+          const corrected = text.replace(/\bi want\b/i, "I'd like");
+          feedback = {
+            hasError: true,
+            corrected,
+            ptMeaning: text,
+            explanation: "'I want' pode soar direto demais. Usar 'I'd like' (eu gostaria) é o padrão natural em atendimento."
+          };
+        } else if (lower.includes("how much cost")) {
+          feedback = {
+            hasError: true,
+            corrected: "How much does it cost?",
+            ptMeaning: "Quanto custa isso?",
+            explanation: "Em perguntas no presente em inglês, lembre do auxiliar 'does': 'How much does it cost?'."
+          };
+        } else if (/\bi have (\d+) years\b/.test(lower)) {
+          feedback = {
+            hasError: true,
+            corrected: text.replace(/\bi have (\d+) years\b/i, "I am $1 years old"),
+            ptMeaning: text,
+            explanation: "Para idade em inglês usamos o verbo TO BE ('I am'), nunca 'I have'."
+          };
+        } else if (/\bi am agree\b/.test(lower)) {
+          feedback = {
+            hasError: true,
+            corrected: "I agree.",
+            ptMeaning: "Eu concordo.",
+            explanation: "'Agree' já é um verbo em inglês, portanto não leva 'am' antes."
+          };
+        } else if (text.trim().split(/\s+/).length >= 3 && !/[.!?]$/.test(text.trim())) {
+          feedback = {
+            hasError: true,
+            corrected: `${text.trim()}.`,
+            ptMeaning: text,
+            explanation: "Boa frase! Finalize com pontuação adequada para manter clareza na escrita."
+          };
+        }
+      }
+
+      let reply = "Got it! Tell me a bit more so I can help you.";
+      let translation = "Entendi! Me diga um pouco mais para eu poder ajudar.";
+
+      if (state.lang === "en-US") {
+        if (activeScenario.id === "cafe") {
+          if (lower.includes("price") || lower.includes("much") || lower.includes("card")) {
+            reply = "That will be $5.50. You can tap your card right here. Anything else?";
+            translation = "Vai dar 5 dólares e 50 centavos. Pode aproximar seu cartão aqui. Mais alguma coisa?";
+          } else if (lower.includes("small") || lower.includes("medium") || lower.includes("large")) {
+            reply = "Great choice! I'll make a medium one right away. Would you like to pay by card or cash?";
+            translation = "Ótima escolha! Vou preparar um médio agora mesmo. Gostaria de pagar no cartão ou dinheiro?";
+          } else {
+            reply = "Sure thing! What size would you like: small, medium, or large?";
+            translation = "Com certeza! Qual tamanho você gostaria: pequeno, médio ou grande?";
+          }
+        } else if (activeScenario.id === "hotel") {
+          if (lower.includes("breakfast") || lower.includes("wifi")) {
+            reply = "Breakfast is served from 7 to 10 AM on the first floor, and the Wi-Fi password is on your key card!";
+            translation = "O café da manhã é servido das 7h às 10h no primeiro andar, e a senha do Wi-Fi está no cartão da chave!";
+          } else if (lower.includes("quiet") || lower.includes("floor")) {
+            reply = "Absolutely, I found a very quiet room on the 8th floor for you. Do you have questions about breakfast?";
+            translation = "Com certeza, encontrei um quarto bem silencioso no 8º andar para você. Tem dúvidas sobre o café?";
+          } else {
+            reply = "I see your reservation right here! Would you prefer a quiet room on a higher floor?";
+            translation = "Estou vendo sua reserva aqui! Você prefere um quarto silencioso em um andar mais alto?";
+          }
+        } else if (activeScenario.id === "airport") {
+          if (lower.includes("hotel") || lower.includes("staying")) {
+            reply = "Thank you, everything looks good. Enjoy your stay in the city!";
+            translation = "Obrigado, está tudo certo. Aproveite sua estadia na cidade!";
+          } else if (lower.includes("day") || lower.includes("week")) {
+            reply = "Okay, ten days. And where will you be staying during your trip?";
+            translation = "Certo, dez dias. E onde você ficará hospedado durante a viagem?";
+          } else {
+            reply = "Welcome! How many days are you planning to stay?";
+            translation = "Bem-vindo! Quantos dias você pretende ficar?";
+          }
+        } else {
+          reply = "That sounds very solid! What would you say is your biggest strength when working in a team?";
+          translation = "Parece muito sólido! Qual você diria que é seu maior ponto forte trabalhando em equipe?";
+        }
+      } else if (state.lang === "es-ES") {
+        if (lower.includes("cuánto") || lower.includes("cuenta") || lower.includes("tarjeta")) {
+          reply = "Son 4 euros con 50. Puedes pagar con tarjeta aquí mismo. ¿Deseas algo más?";
+          translation = "São 4 euros e 50. Você pode pagar com cartão aqui mesmo. Deseja algo mais?";
+        } else if (lower.includes("desayuno") || lower.includes("hora") || lower.includes("wifi")) {
+          reply = "El desayuno es de 7:30 a 10:30 en la planta baja y el Wi-Fi no tiene contraseña.";
+          translation = "O café da manhã é das 7h30 às 10h30 no térreo e o Wi-Fi não tem senha.";
+        } else {
+          reply = "¡Perfecto! ¿De qué tamaño lo quieres o necesitas algo más?";
+          translation = "Perfeito! De qual tamanho você quer ou precisa de mais alguma coisa?";
+        }
+      } else if (state.lang === "fr-FR") {
+        if (lower.includes("combien") || lower.includes("payer") || lower.includes("carte")) {
+          reply = "Ça fera 4 euros 50. Vous payez par carte ou en espèces ?";
+          translation = "Fica 4 euros e 50. Vai pagar no cartão ou em dinheiro?";
+        } else {
+          reply = "Très bien ! Je vous prépare ça tout de suite. Ce sera tout ?";
+          translation = "Muito bem! Já preparo isso para você. Será só isso?";
+        }
+      } else {
+        if (lower.includes("kostet") || lower.includes("zahlen") || lower.includes("karte")) {
+          reply = "Das macht 4 Euro 50. Möchten Sie mit Karte oder bar zahlen?";
+          translation = "Isso dá 4 euros e 50. Gostaria de pagar com cartão ou em dinheiro?";
+        } else {
+          reply = "Sehr gut! Klein, mittel oder groß? Und möchten Sie noch etwas?";
+          translation = "Muito bom! Pequeno, médio ou grande? E gostaria de mais alguma coisa?";
+        }
+      }
+
+      return { reply, translation, feedback, completedObjectives: [] };
+    }
+
+    // ======= INTEGRAÇÃO REAL GEMINI / OPENAI (OPCIONAL) =======
+    async function callRealAI(userText) {
+      const meta = LANG_META[state.lang];
+      const missionSpec = activeScenario.missions.map(m => `${m.id}: ${m.text}`).join(" | ");
+      const sysPrompt = `Você é um tutor de ${meta.name} atuando no cenário "${activeScenario.title}" para um aluno nível ${state.level} falante de português.
+Responda APENAS um JSON válido com estas chaves:
+{
+  "reply": "Sua fala curta e natural em ${meta.name}",
+  "translation": "Tradução da sua fala para português",
+  "completedObjectives": ["ids das missões cumpridas dentre: ${missionSpec}"],
+  "feedback": {
+    "hasError": true ou false,
+    "corrected": "Versão corrigida ou mais natural da frase do aluno em ${meta.name}",
+    "ptMeaning": "Significado da frase em português",
+    "explanation": "Explicação curta e amigável em português (máx 2 frases)"
+  }
+}`;
+
+      let rawText = "";
+      if (state.provider === "gemini") {
+        const model = state.model || "gemini-3.5-flash-lite";
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sysPrompt }] },
+            contents: [{ role: "user", parts: [{ text: `Histórico recente: ${JSON.stringify(chatHistory.slice(-4))}\nFala atual do aluno: "${userText}"` }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        if (!res.ok) throw new Error("Gemini HTTP " + res.status);
+        const data = await res.json();
+        rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      } else {
+        const model = state.model || "gpt-4o-mini";
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + state.apiKey
+          },
+          body: JSON.stringify({
+            model,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: sysPrompt },
+              ...chatHistory.slice(-4),
+              { role: "user", content: userText }
+            ]
+          })
+        });
+        if (!res.ok) throw new Error("OpenAI HTTP " + res.status);
+        const data = await res.json();
+        rawText = data.choices?.[0]?.message?.content || "";
+      }
+
+      const cleanJson = rawText.replace(/```json|```/g, "").trim();
+      return JSON.parse(cleanJson);
+    }
+
+    async function translateWithAI(ptText) {
+      const meta = LANG_META[state.lang];
+      const prompt = `Traduza a frase em português abaixo para ${meta.name} de forma natural no nível ${state.level}.
+Responda APENAS um JSON válido no formato:
+{"target": "tradução natural", "tip": "dica curta de uso ou pronúncia em português (máx 1 frase)"}
+
+Frase: "${ptText}"`;
+
+      let rawText = "";
+      if (state.provider === "gemini") {
+        const model = state.model || "gemini-3.5-flash-lite";
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        if (!res.ok) throw new Error("Gemini HTTP " + res.status);
+        const data = await res.json();
+        rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      } else {
+        const model = state.model || "gpt-4o-mini";
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + state.apiKey
+          },
+          body: JSON.stringify({
+            model,
+            response_format: { type: "json_object" },
+            messages: [{ role: "user", content: prompt }]
+          })
+        });
+        if (!res.ok) throw new Error("OpenAI HTTP " + res.status);
+        const data = await res.json();
+        rawText = data.choices?.[0]?.message?.content || "";
+      }
+
+      const cleanJson = rawText.replace(/```json|```/g, "").trim();
+      return JSON.parse(cleanJson);
+    }
+
+    // ======= MICROFONE COM TRANSCRIÇÃO AO VIVO (WEB SPEECH API) =======
+    function setLiveTranscriptUi(active, text = "") {
+      const bar = document.getElementById("liveTranscriptBar");
+      const label = document.getElementById("liveTranscriptText");
+      if (!bar || !label) return;
+      bar.classList.toggle("active", active);
+      if (active) {
+        label.textContent = text ? `🎙️ "${text}"` : "🎙️ Ouvindo... fale no idioma escolhido";
+      }
+    }
+
+    function stopMicIfActive() {
+      if (isRecording && recognition) {
+        recognition.stop();
+      }
+    }
+
+    function toggleMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Microfone por voz requer Chrome/Edge/Android. Use o teclado abaixo.");
+        return;
+      }
+
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      const input = document.getElementById("chatInput");
+      const previousInputValue = input.value;
+
+      recognition = new SR();
+      recognition.lang = state.lang;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      const btn = document.getElementById("micBtn");
+      isRecording = true;
+      btn.classList.add("recording");
+      setLiveTranscriptUi(true);
+
+      let finalTranscript = "";
+      let autoSent = false;
+
+      recognition.onresult = (event) => {
+        let interim = "";
+        finalTranscript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          const res = event.results[i];
+          if (res.isFinal) {
+            finalTranscript += res[0].transcript;
+          } else {
+            interim += res[0].transcript;
+          }
+        }
+        const liveText = (finalTranscript + " " + interim).trim();
+        input.value = liveText || previousInputValue;
+        setLiveTranscriptUi(true, liveText);
+      };
+
+      recognition.onerror = (ev) => {
+        if (ev.error !== "aborted") {
+          showToast("Não consegui captar o áudio. Tente novamente.");
+        }
+        input.value = previousInputValue;
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        btn.classList.remove("recording");
+        setLiveTranscriptUi(false);
+        const readyText = (finalTranscript || input.value).trim();
+        if (readyText && !autoSent && readyText !== previousInputValue) {
+          autoSent = true;
+          input.value = readyText;
+          sendMessage(true);
+        }
+      };
+
+      recognition.start();
+    }
+
+    // ======= MODAL DE PRÁTICA DE PRONÚNCIA & FONÉTICA =======
+    function openPronModal(targetPhrase) {
+      pronTargetText = String(targetPhrase || "").trim();
+      if (!pronTargetText) return;
+      stopPronMicIfActive();
+      document.getElementById("pronTargetPhrase").textContent = pronTargetText;
+      document.getElementById("pronPhoneticGuide").innerHTML = renderPhoneticGuideHtml(pronTargetText, state.lang);
+      document.getElementById("pronAttemptBox").innerHTML = `
+        <div class="subtext">Observe a <strong>sílaba tônica em destaque</strong> acima, ouça o áudio e toque em <strong>Falar Agora</strong> para avaliar sua pronúncia.</div>
+      `;
+      document.getElementById("pronModal").classList.add("open");
+    }
+
+    function closePronModal() {
+      stopPronMicIfActive();
+      document.getElementById("pronModal").classList.remove("open");
+    }
+
+    function stopPronMicIfActive() {
+      if (isPronRecording && pronRecognition) {
+        pronRecognition.stop();
+      }
+    }
+
+    document.getElementById("pronListenNormal").addEventListener("click", () => {
+      speakText(pronTargetText, 1.0);
+    });
+
+    document.getElementById("pronListenSlow").addEventListener("click", () => {
+      speakText(pronTargetText, 0.72);
+    });
+
+    function togglePronMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Reconhecimento de fala não suportado neste navegador.");
+        return;
+      }
+
+      if (isPronRecording && pronRecognition) {
+        pronRecognition.stop();
+        return;
+      }
+
+      pronRecognition = new SR();
+      pronRecognition.lang = state.lang;
+      pronRecognition.interimResults = true;
+      pronRecognition.maxAlternatives = 1;
+
+      const btn = document.getElementById("pronMicBtn");
+      const box = document.getElementById("pronAttemptBox");
+      isPronRecording = true;
+      btn.textContent = "⏹️ Parar Gravação";
+
+      let latestText = "";
+
+      pronRecognition.onresult = (event) => {
+        latestText = Array.from(event.results).map(r => r[0].transcript).join(" ").trim();
+        box.innerHTML = `<div class="subtext">🎙️ Ouvindo: <strong style="color:#fff;">"${esc(latestText)}"</strong></div>`;
+      };
+
+      pronRecognition.onerror = () => {
+        box.innerHTML = `<div style="color:#fca5a5;">Não foi possível capturar sua voz. Verifique a permissão do microfone.</div>`;
+      };
+
+      pronRecognition.onend = () => {
+        isPronRecording = false;
+        btn.textContent = "🎙️ Falar Agora e Comparar";
+        if (!latestText) return;
+
+        const { score, tokens } = evaluateSpeechMatch(latestText, pronTargetText);
+        const chipsHtml = tokens
+          .map(t => `<span class="diff-chip ${t.matched ? "match" : "miss"}">${esc(t.word)}</span>`)
+          .join("");
+
+        const missedWords = tokens.filter(t => !t.matched).map(t => t.word);
+        let missedPhoneticNote = "";
+        if (missedWords.length > 0) {
+          const focusSyllables = missedWords
+            .slice(0, 4)
+            .map(w => splitWordSyllables(w, state.lang).join("-"))
+            .join(" | ");
+          missedPhoneticNote = `<div style="margin-top:6px; font-size:0.76rem; color:#fde68a;">🔎 Foco nas sílabas faltantes: <strong>${esc(focusSyllables)}</strong></div>`;
+        }
+
+        let tipMsg = "Continue praticando em voz alta!";
+        if (score >= 85) {
+          tipMsg = "Ótima pronúncia e ritmo silábico! +10 XP";
+          awardXp(10);
+          trackDailyQuest("pronPracticed");
+          saveState();
+        } else if (score >= 50) {
+          tipMsg = "Bom progresso! Ouça em 0.72x as palavras destacadas em vermelho e tente de novo.";
+          trackDailyQuest("pronPracticed");
+          saveState();
+        } else {
+          tipMsg = "Ouça o modelo em 0.72x acompanhando as sílabas em destaque e fale pausadamente.";
+        }
+
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+            <span style="font-weight:700; color:#fff;">Você disse: "${esc(latestText)}"</span>
+            <span class="speech-score-pill">${score}%</span>
+          </div>
+          <div class="word-diff-list">${chipsHtml}</div>
+          ${missedPhoneticNote}
+          <div class="subtext" style="margin-top:8px;">${esc(tipMsg)}</div>
+          <div style="margin-top:8px;">
+            <button type="button" class="tool-btn" onclick="speakText(latestTextSafe(), 0.95)">🗣️ Ouvir minha fala</button>
+          </div>
+        `;
+        window._lastPronAttempt = latestText;
+      };
+
+      pronRecognition.start();
+    }
+
+    function latestTextSafe() {
+      return window._lastPronAttempt || "";
+    }
+
+    // ======= SRS FLASHCARDS ADAPTATIVOS & GERENCIADOR DE DECK =======
+    function getNextIntervalsDays(card) {
+      const cur = card.interval || 0;
+      const goodDays = cur === 0 ? 1 : cur === 1 ? 3 : Math.round(cur * 2.2);
+      const easyDays = cur === 0 ? 4 : Math.max(goodDays + 2, Math.round(cur * 3));
+      return { goodDays, easyDays };
+    }
+
+    function getMasteryBadge(card) {
+      const iv = card.interval || 0;
+      if (iv >= 7) return { label: "Dominado", cls: "mastered" };
+      if ((card.lapses || 0) >= 2 && iv <= 1) return { label: "Difícil", cls: "hard" };
+      if (iv >= 1) return { label: `Nível ${card.reps || 1}`, cls: "" };
+      return { label: "Novo", cls: "" };
+    }
+
+    document.getElementById("srsContainer").addEventListener("click", (e) => {
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        e.stopPropagation();
+        speakText(speakBtn.dataset.speak, parseFloat(speakBtn.dataset.rate || "0.9"));
+        return;
+      }
+      const practiceBtn = e.target.closest("[data-practice]");
+      if (practiceBtn) {
+        e.stopPropagation();
+        openPronModal(practiceBtn.dataset.practice);
+        return;
+      }
+      if (e.target.closest(".flashcard-box")) {
+        flipCard();
+      }
+    });
+
+    document.getElementById("deckListContainer").addEventListener("click", (e) => {
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        speakText(speakBtn.dataset.speak, 0.9);
+        return;
+      }
+      const practiceBtn = e.target.closest("[data-practice]");
+      if (practiceBtn) {
+        openPronModal(practiceBtn.dataset.practice);
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-card]");
+      if (delBtn) {
+        deleteFlashcard(delBtn.dataset.delCard);
+      }
+    });
+
+    function renderSRS() {
+      const box = document.getElementById("srsContainer");
+      const dueCards = state.flashcards.filter(c => c.lang === state.lang && c.nextReview <= Date.now());
+
+      if (dueCards.length === 0) {
+        box.innerHTML = `
+          <div class="card" style="text-align:center; padding:32px 18px;">
+            <div style="font-size:2.4rem; margin-bottom:10px;">🎉</div>
+            <h3>Tudo revisado por hoje!</h3>
+            <p class="subtext" style="margin:8px 0 16px;">
+              Você tem ${state.flashcards.filter(c => c.lang === state.lang).length} cards neste idioma. Converse no Roleplay e salve novas correções!
+            </p>
+            <button type="button" class="btn-primary" onclick="resetAllDue()">Revisar Todos Agora</button>
+          </div>
+        `;
+      } else {
+        if (currentCardIndex >= dueCards.length) currentCardIndex = 0;
+        const card = dueCards[currentCardIndex];
+        cardFlipped = false;
+        const { goodDays, easyDays } = getNextIntervalsDays(card);
+        const mastery = getMasteryBadge(card);
+        const phoneticHtml = renderPhoneticGuideHtml(card.front, state.lang);
+
+        box.innerHTML = `
+          <div class="flashcard-box">
+            <span class="fc-tag">${esc(card.tag || "Vocabulário")} • ${dueCards.length} pendentes</span>
+            <span class="fc-mastery-tag">${esc(mastery.label)}</span>
+            <div class="fc-front">${esc(card.front)}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+              <button type="button" class="pill" data-speak="${esc(card.front)}" data-rate="0.9">
+                🔊 Ouvir Pronúncia
+              </button>
+              <button type="button" class="pill" data-practice="${esc(card.front)}">
+                🎯 Treinar Fala
+              </button>
+            </div>
+            <div class="fc-back" id="fcBack">
+              <div style="font-size:1.08rem; font-weight:600; color:var(--accent); margin-bottom:6px;">${esc(card.back)}</div>
+              <div class="fc-example">${esc(card.example || "")}</div>
+              ${phoneticHtml}
+            </div>
+            <div class="subtext" id="fcTapHint" style="margin-top:16px; font-size:0.75rem;">Toque no card para revelar tradução e sílabas</div>
+          </div>
+          <div class="srs-actions">
+            <button type="button" class="srs-btn hard" onclick="rateCard('${card.id}', 'hard')">Errei<br/><small>1 min</small></button>
+            <button type="button" class="srs-btn good" onclick="rateCard('${card.id}', 'good')">Bom<br/><small>${goodDays} ${goodDays === 1 ? "dia" : "dias"}</small></button>
+            <button type="button" class="srs-btn easy" onclick="rateCard('${card.id}', 'easy')">Fácil<br/><small>${easyDays} dias</small></button>
+          </div>
+        `;
+      }
+
+      renderDeckManager();
+    }
+
+    function setDeckFilter(tag) {
+      deckTagFilter = tag;
+      renderDeckManager();
+    }
+
+    function formatReviewStatus(nextReview) {
+      const diff = nextReview - Date.now();
+      if (diff <= 0) return "Pendente hoje";
+      const mins = Math.round(diff / 60000);
+      if (mins < 60) return `Em ${mins} min`;
+      const hours = Math.round(diff / 3600000);
+      if (hours < 24) return `Em ${hours}h`;
+      const days = Math.ceil(diff / 86400000);
+      return `Em ${days}d`;
+    }
+
+    function renderDeckManager() {
+      const langCards = state.flashcards.filter(c => c.lang === state.lang);
+      const countEl = document.getElementById("deckTotalCount");
+      if (countEl) countEl.textContent = langCards.length;
+
+      const tags = Array.from(new Set(langCards.map(c => c.tag || "Vocabulário")));
+      if (deckTagFilter !== "ALL" && deckTagFilter !== "DUE" && deckTagFilter !== "MASTERED" && !tags.includes(deckTagFilter)) {
+        deckTagFilter = "ALL";
+      }
+
+      const filterRow = document.getElementById("deckFilterRow");
+      if (filterRow) {
+        const filters = [
+          { key: "ALL", label: `Todos (${langCards.length})` },
+          { key: "DUE", label: `Pendentes (${langCards.filter(c => c.nextReview <= Date.now()).length})` },
+          { key: "MASTERED", label: `Dominados (${langCards.filter(c => (c.interval || 0) >= 7).length})` },
+          ...tags.map(t => ({ key: t, label: t }))
+        ];
+        filterRow.innerHTML = filters.map(f => `
+          <button type="button" class="filter-chip ${deckTagFilter === f.key ? "active" : ""}" onclick="setDeckFilter('${esc(f.key).replace(/'/g, "\\'")}')">
+            ${esc(f.label)}
+          </button>
+        `).join("");
+      }
+
+      const q = (document.getElementById("deckSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = langCards.filter(c => {
+        if (deckTagFilter === "DUE" && c.nextReview > Date.now()) return false;
+        if (deckTagFilter === "MASTERED" && (c.interval || 0) < 7) return false;
+        if (deckTagFilter !== "ALL" && deckTagFilter !== "DUE" && deckTagFilter !== "MASTERED" && (c.tag || "Vocabulário") !== deckTagFilter) return false;
+        if (!q) return true;
+        return (
+          (c.front || "").toLowerCase().includes(q) ||
+          (c.back || "").toLowerCase().includes(q) ||
+          (c.example || "").toLowerCase().includes(q)
+        );
+      });
+
+      const listEl = document.getElementById("deckListContainer");
+      if (!listEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="subtext" style="text-align:center; padding:12px 0;">Nenhum card encontrado com esse filtro.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const mastery = getMasteryBadge(c);
+        return `
+          <div class="deck-item">
+            <div style="min-width:0; flex:1;">
+              <div class="deck-item-title">${esc(c.front)}</div>
+              <div class="deck-item-sub">${esc(c.back)}</div>
+              ${c.example ? `<div class="deck-item-sub" style="font-style:italic; margin-top:3px;">${esc(c.example)}</div>` : ""}
+              <div class="deck-item-meta">
+                <span class="badge-mini">${esc(c.tag || "Vocabulário")}</span>
+                <span class="badge-mini ${mastery.cls}">${esc(mastery.label)}</span>
+                <span>• ${formatReviewStatus(c.nextReview)}</span>
+              </div>
+            </div>
+            <div class="deck-item-actions">
+              <button type="button" class="mini-icon-btn" data-speak="${esc(c.front)}" title="Ouvir">🔊</button>
+              <button type="button" class="mini-icon-btn" data-practice="${esc(c.front)}" title="Sílabas e fala">🎯</button>
+              <button type="button" class="mini-icon-btn del" data-del-card="${esc(c.id)}" title="Excluir card">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteFlashcard(id) {
+      const idx = state.flashcards.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      state.flashcards.splice(idx, 1);
+      saveState();
+      renderSRS();
+      showToast("Card removido do deck.");
+    }
+
+    function exportDeckJSON() {
+      const langCards = state.flashcards.filter(c => c.lang === state.lang);
+      const payload = {
+        app: "VozViva AI",
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        lang: state.lang,
+        cards: langCards
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vozviva-deck-${state.lang}-${getTodayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Exportados ${langCards.length} cards (${state.lang})!`);
+    }
+
+    function triggerImportDeck() {
+      const input = document.getElementById("importDeckFile");
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    function importDeckJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const incoming = Array.isArray(parsed) ? parsed : parsed.cards;
+          if (!Array.isArray(incoming)) {
+            showToast("Arquivo JSON inválido: lista 'cards' não encontrada.");
+            return;
+          }
+
+          let added = 0;
+          incoming.forEach((raw, idx) => {
+            const front = String(raw.front || "").trim();
+            const back = String(raw.back || "").trim();
+            if (!front || !back) return;
+            const targetLang = LANG_META[raw.lang] ? raw.lang : state.lang;
+            const exists = state.flashcards.some(
+              c => c.lang === targetLang && c.front.trim().toLowerCase() === front.toLowerCase()
+            );
+            if (!exists) {
+              state.flashcards.unshift({
+                id: `imp_${Date.now()}_${idx}`,
+                lang: targetLang,
+                front,
+                back,
+                example: String(raw.example || "").trim(),
+                tag: String(raw.tag || "Importado").trim(),
+                interval: typeof raw.interval === "number" ? raw.interval : 0,
+                reps: typeof raw.reps === "number" ? raw.reps : 0,
+                lapses: typeof raw.lapses === "number" ? raw.lapses : 0,
+                nextReview: typeof raw.nextReview === "number" ? raw.nextReview : Date.now()
+              });
+              added++;
+            }
+          });
+
+          saveState();
+          renderSRS();
+          showToast(added > 0 ? `${added} novo(s) card(s) importado(s)!` : "Nenhum card novo (todos já existiam no deck).");
+        } catch {
+          showToast("Erro ao ler o arquivo JSON.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function flipCard() {
+      cardFlipped = !cardFlipped;
+      document.getElementById("fcBack")?.classList.toggle("visible", cardFlipped);
+      const hint = document.getElementById("fcTapHint");
+      if (hint) hint.style.display = cardFlipped ? "none" : "block";
+    }
+
+    function rateCard(id, rating) {
+      syncDailyProgress();
+      const card = state.flashcards.find(c => c.id === id);
+      if (card) {
+        const { goodDays, easyDays } = getNextIntervalsDays(card);
+        if (rating === "hard") {
+          card.interval = 0;
+          card.reps = 0;
+          card.lapses = (card.lapses || 0) + 1;
+          card.nextReview = Date.now() + 60000;
+        } else if (rating === "good") {
+          card.interval = goodDays;
+          card.reps = (card.reps || 0) + 1;
+          card.nextReview = Date.now() + goodDays * 86400000;
+        } else {
+          card.interval = easyDays;
+          card.reps = (card.reps || 0) + 1;
+          card.nextReview = Date.now() + easyDays * 86400000;
+        }
+        awardXp(5);
+        trackDailyQuest("srsReviewed");
+        saveState();
+      }
+      currentCardIndex++;
+      renderSRS();
+    }
+
+    function resetAllDue() {
+      state.flashcards.forEach(c => { if (c.lang === state.lang) c.nextReview = Date.now(); });
+      currentCardIndex = 0;
+      saveState();
+      renderSRS();
+    }
+
+    function openAddCardModal() {
+      document.getElementById("addCardModal").classList.add("open");
+    }
+
+    function saveCustomCard() {
+      const front = document.getElementById("newCardFront").value.trim();
+      const back = document.getElementById("newCardBack").value.trim();
+      const ex = document.getElementById("newCardEx").value.trim();
+      if (!front || !back) return showToast("Preencha frente e verso do card.");
+
+      state.flashcards.unshift({
+        id: "cust_" + Date.now(),
+        lang: state.lang,
+        front, back, example: ex,
+        tag: "Personalizado",
+        interval: 0,
+        reps: 0,
+        lapses: 0,
+        nextReview: Date.now()
+      });
+      saveState();
+      document.getElementById("newCardFront").value = "";
+      document.getElementById("newCardBack").value = "";
+      document.getElementById("newCardEx").value = "";
+      document.getElementById("addCardModal").classList.remove("open");
+      renderSRS();
+      showToast("Card salvo!");
+    }
+
+    // ======= GRAMÁTICA & TRADUTOR =======
+    function renderGrammar() {
+      const list = document.getElementById("grammarList");
+      const items = LANG_META[state.lang].grammar || [];
+      list.innerHTML = items.map((g) => `
+        <div class="card">
+          <h3>${esc(g.title)}</h3>
+          <p class="subtext" style="margin-bottom:10px;">${esc(g.explain)}</p>
+          <div style="font-size:0.84rem; font-weight:600; margin-bottom:4px;">Mini-Quiz: ${esc(g.q)}</div>
+          ${g.opts.map((o, oi) => `
+            <button type="button" class="quiz-opt" onclick="checkQuiz(this, ${oi === g.ans})">${esc(o)}</button>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function checkQuiz(btn, isCorrect) {
+      syncDailyProgress();
+      btn.parentElement.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+      btn.classList.add(isCorrect ? "correct" : "wrong");
+      if (isCorrect) {
+        awardXp(10);
+        saveState();
+        showToast("✅ Correto! +10 XP");
+      } else {
+        showToast("Quase! Veja a explicação acima.");
+      }
+    }
+
+    function buildLocalSmartTranslation(ptText, lang) {
+      const clean = ptText.toLowerCase().trim().replace(/[.!?]+$/g, "");
+      const dict = LANG_META[lang]?.phrasesPt || {};
+      if (dict[clean]) return dict[clean];
+
+      if (lang === "en-US") {
+        if (clean.includes("gostaria") && (clean.includes("conta") || clean.includes("pagar"))) {
+          return { target: "I'd like to pay the check, please.", tip: "Use 'check' nos EUA e 'bill' no Reino Unido." };
+        }
+        if (clean.includes("onde fica") || clean.includes("onde é")) {
+          const rest = ptText.replace(/onde\s+(fica|é)\s+/i, "").replace(/[?.!]+$/g, "").trim();
+          return {
+            target: rest ? `Excuse me, where is ${rest}?` : "Excuse me, where is the restroom?",
+            tip: "Diga 'where is' no singular e 'where are' para itens no plural."
+          };
+        }
+        if (clean.includes("quanto custa") || clean.includes("quanto é")) {
+          return { target: "How much does this cost?", tip: "Não esqueça o auxiliar 'does' em perguntas no presente." };
+        }
+        if (clean.includes("pode me ajudar") || clean.includes("me ajuda")) {
+          return { target: "Could you help me with this, please?", tip: "'Could you...' soa educado e natural no dia a dia." };
+        }
+        if (clean.includes("fala português") || clean.includes("fala inglês")) {
+          return { target: "Do you speak Portuguese?", tip: "A entonação sobe levemente no final da pergunta." };
+        }
+      }
+
+      return null;
+    }
+
+    async function runSmartTranslate() {
+      const inputEl = document.getElementById("quickTransInput");
+      const txt = (inputEl?.value || "").trim();
+      if (!txt) {
+        showToast("Digite uma frase em português primeiro.");
+        return;
+      }
+
+      const resEl = document.getElementById("quickTransResult");
+      const localMatch = buildLocalSmartTranslation(txt, state.lang);
+
+      let target = localMatch?.target;
+      let tip = localMatch?.tip || "Dica: toque em Ouvir ou Sílabas & Fala para treinar.";
+
+      if (!target) {
+        try {
+          const sl = "pt";
+          const tl = encodeURIComponent((state.lang || "en-US").split("-")[0]);
+          const q = encodeURIComponent(txt);
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${q}`;
+          const resp = await fetch(url);
+          if (resp.ok) {
+            const data = await resp.json();
+            const translated = data?.[0]?.map(item => item?.[0]).filter(Boolean).join("").trim();
+            if (translated) {
+              target = translated;
+              tip = "Tradução online via Google Translate • Toque em Ouvir ou Sílabas & Fala para treinar.";
+            }
+          }
+        } catch (_) {
+          // Sem internet ou bloqueio de rede: usa fallback local abaixo
+        }
+      }
+
+      if (!target) {
+        target = state.lang === "en-US"
+          ? "Could you help me with that, please?"
+          : "I'd like to order this, please.";
+        tip = "Sem conexão no momento: usando frase padrão do Modo Demo.";
+      }
+
+
+      if (!target) {
+        target = state.lang === "en-US"
+          ? "Could you help me with that, please?"
+          : "I'd like to order this, please.";
+        tip = "Modo Demo: frases comuns já são traduzidas; para frases livres ilimitadas, configure uma API Key em ⚙️.";
+      }
+
+      resEl.style.display = "block";
+      resEl.innerHTML = `
+        <div style="background:var(--surface-2); padding:12px; border-radius:12px; border:1px solid var(--border);">
+          <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">${esc(target)}</div>
+          <div class="subtext" style="margin-bottom:8px;">${esc(tip)}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="pill" data-speak="${esc(target)}" data-rate="0.9">🔊 Ouvir</button>
+            <button type="button" class="pill" data-practice="${esc(target)}">🎯 Sílabas & Fala</button>
+          </div>
+        </div>
+      `;
+
+      speakText(target, 0.9);
+    }
+
+    document.getElementById("quickTransResult").addEventListener("click", (e) => {
+      const speakBtn = e.target.closest("[data-speak]");
+      if (speakBtn) {
+        speakText(speakBtn.dataset.speak, parseFloat(speakBtn.dataset.rate || "0.9"));
+        return;
+      }
+      const practiceBtn = e.target.closest("[data-practice]");
+      if (practiceBtn) {
+        openPronModal(practiceBtn.dataset.practice);
+      }
+    });
+
+    // ======= CONFIGURAÇÕES =======
+    function openSettings() {
+      document.getElementById("cfgLang").value = state.lang;
+      document.getElementById("cfgLevel").value = state.level;
+      document.getElementById("cfgProvider").value = state.provider;
+      document.getElementById("cfgApiKey").value = state.apiKey;
+      document.getElementById("cfgModel").value = state.model;
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettings() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function saveSettings() {
+      state.lang = document.getElementById("cfgLang").value;
+      state.level = document.getElementById("cfgLevel").value;
+      state.provider = document.getElementById("cfgProvider").value;
+      state.apiKey = document.getElementById("cfgApiKey").value.trim();
+      state.model = document.getElementById("cfgModel").value.trim() || "gemini-3.5-flash-lite";
+      activeScenario = null;
+      currentCardIndex = 0;
+      deckTagFilter = "ALL";
+      ensureStarterCards();
+      saveState();
+      renderScenarios();
+      renderHubStats();
+      closeSettings();
+      showToast("Configurações salvas!");
+    }
+
+    const ONBOARDING_KEY = "vozviva_onboarding_seen_v1";
+
+    function openOnboarding(force = false) {
+      if (!force && localStorage.getItem(ONBOARDING_KEY) === "1") return;
+      document.getElementById("onboardingModal")?.classList.add("open");
+    }
+
+    function closeOnboarding() {
+      localStorage.setItem(ONBOARDING_KEY, "1");
+      document.getElementById("onboardingModal")?.classList.remove("open");
+    }
+
+    // ======= INICIALIZAÇÃO =======
+    syncDailyProgress();
+    ensureStarterCards();
+    saveState();
+    renderHubStats();
+    renderScenarios();
+    openOnboarding(false);
+
+  </script>
+</body>
+</html>
