@@ -983,6 +983,168 @@
       font-size: 0.78rem !important;
       white-space: nowrap !important;
     }
+  
+    /* Themes unlocked via XP Shop */
+    body.theme-emerald {
+      --primary: #10b981;
+      --primary-glow: rgba(16, 185, 129, 0.25);
+      --accent: #34d399;
+    }
+    body.theme-sunset {
+      --primary: #f97316;
+      --primary-glow: rgba(249, 115, 22, 0.25);
+      --accent: #fbbf24;
+    }
+    body.theme-cyber {
+      --primary: #ec4899;
+      --primary-glow: rgba(236, 72, 153, 0.25);
+      --accent: #38bdf8;
+    }
+
+    /* Badges & XP Shop */
+    .badges-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 8px;
+    }
+    .medal-card {
+      min-width: 112px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+      opacity: 0.48;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .medal-card.unlocked {
+      opacity: 1;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.14), var(--surface-2));
+    }
+    .medal-ico { font-size: 1.35rem; margin-bottom: 3px; }
+    .medal-name { font-size: 0.72rem; font-weight: 700; color: #f8fafc; }
+    .medal-desc { font-size: 0.65rem; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+
+    /* Interactive Sentence Builder & Trap Hunt */
+    .builder-slots {
+      min-height: 44px;
+      background: rgba(11, 15, 25, 0.7);
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .word-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .word-tile:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .word-tile.selected {
+      background: rgba(99, 102, 241, 0.24);
+      border-color: var(--primary);
+      color: #e0e7ff;
+    }
+    .word-tile:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+    .trap-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .trap-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .trap-btn.ok:hover { border-color: var(--accent); color: #6ee7b7; }
+    .trap-btn.bad:hover { border-color: var(--danger); color: #fca5a5; }
+
+    /* Roleplay Mood & Twist Banner */
+    .rp-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .mood-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      outline: none;
+    }
+    .twist-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.16));
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      color: #fde68a;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .twist-banner.active { display: flex; }
+
+    /* Shop Items */
+    .shop-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -997,9 +1159,10 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button type="button" class="pill" id="shopPill" onclick="openShopModal()" title="Lojinha de XP">🛍️ <span id="spendableXpPill">0</span> XP</button>
         <button class="pill" id="langPill" onclick="openSettings()">🇺🇸 EN</button>
         <button class="pill" onclick="openSettings()">⚙️</button>
-        <button type="button" class="pill" onclick="openOnboarding(true)" title="Ver guia rápido">❓ Guia</button>
+        <button type="button" class="pill" onclick="openOnboarding(true)" title="Ver guia rápido">❓</button>
       </div>
 
     </header>
@@ -1010,7 +1173,7 @@
         <div class="card hero-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div class="subtext">Meta Diária de Fluência • <span id="globalRankLabel">Nível 1</span></div>
+              <div class="subtext"><span id="userTitleBadge" style="color:#fbbf24; font-weight:700;">🌱 Aprendiz</span> • <span id="globalRankLabel">Nível 1</span></div>
               <h2 style="margin:2px 0 0;" id="greetingTitle">Pronto para falar hoje?</h2>
             </div>
             <div style="text-align:right;">
@@ -1062,6 +1225,15 @@
             <span class="subtext" style="font-size:0.74rem;" id="questBonusStatus">Bônus +30 XP</span>
           </div>
           <div class="quest-list" id="dailyQuestsList"></div>
+        </div>
+
+        <!-- Conquistas & Medalhas -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">🏆 Conquistas & Medalhas</h3>
+            <button type="button" class="pill" onclick="openShopModal()" style="font-size:0.72rem;">🛍️ Lojinha XP</button>
+          </div>
+          <div class="badges-strip" id="badgesStrip"></div>
         </div>
 
         <h2>Missões de Roleplay</h2>
@@ -1153,9 +1325,24 @@
       <div class="mission-panel">
         <div class="mission-header">
           <strong id="rpTitle">☕ Cafeteria</strong>
-          <button type="button" class="tool-btn" onclick="switchTab('hub')">Trocar Missão / SAIR</button>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <select id="rpMoodSelect" class="mood-select" onchange="changeScenarioMood(this.value)" title="Humor do personagem">
+              <option value="friendly">😊 Amigável</option>
+              <option value="rushed">⚡ Apressado</option>
+              <option value="strict">🧐 Exigente</option>
+            </select>
+            <button type="button" class="tool-btn" onclick="switchTab('hub')">Sair</button>
+          </div>
+        </div>
+        <div class="rp-controls-row">
+          <span id="noHintStatusPill" style="font-size:0.7rem; color:#6ee7b7;">🎯 Bônus Sem Dicas ativo (+10 XP)</span>
+          <button type="button" class="tool-btn" onclick="triggerManualTwist()" style="font-size:0.68rem;">🎲 Imprevisto (+15 XP)</button>
         </div>
         <div class="mission-list" id="missionList"></div>
+      </div>
+      <div class="twist-banner" id="twistBanner">
+        <span id="twistBannerText">⚡ Imprevisto!</span>
+        <button type="button" class="tool-btn" onclick="dismissTwistBanner()">Ok</button>
       </div>
 
       <div class="chat-messages" id="chatMessages"></div>
@@ -1286,6 +1473,22 @@
     </div>
   </div>
   
+  
+  <!-- XP Shop Modal -->
+  <div class="modal-backdrop" id="shopModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0;">🛍️ Lojinha de XP</h2>
+        <button type="button" class="pill" onclick="closeShopModal()">✕</button>
+      </div>
+      <p class="subtext" style="margin-bottom:12px;">
+        Saldo disponível: <strong style="color:#fbbf24;" id="shopBalanceLabel">0 XP</strong><br/>
+        <small>Resgatar recompensas <strong>não diminui</strong> seu Nível geral nem sua Meta Diária.</small>
+      </p>
+      <div id="shopItemsList"></div>
+    </div>
+  </div>
+
   <!-- First-Visit Onboarding Modal -->
   <div class="modal-backdrop" id="onboardingModal">
     <div class="modal">
@@ -1320,7 +1523,8 @@
         <p class="subtext">
           • <strong>Meta Diária (100 XP):</strong> cada frase falada, revisão de card, aula ou treino soma XP para bater sua meta do dia e manter sua sequência (🔥).<br/>
           • <strong>Subida de Nível:</strong> todo XP acumulado aumenta seu Nível geral no topo da tela inicial (1 nível a cada 150 XP).<br/>
-          • <strong>Bônus do Ciclo Diário (+30 XP):</strong> completar as 3 tarefas diárias dá um impulso extra para fechar sua meta mais rápido.
+          • <strong>Bônus do Ciclo Diário (+30 XP):</strong> completar as 3 tarefas diárias dá um impulso extra e desbloqueia conquistas.<br/>
+          • <strong>🛍️ Lojinha de XP:</strong> troque seu saldo de XP por temas visuais e títulos exclusivos sem perder seu Nível!
         </p>
       </div>
 
@@ -1370,6 +1574,37 @@
             "❌ <em>Is raining</em> → ✅ <strong>It is raining</strong> (Em inglês a frase sempre precisa de sujeito, como <em>It</em>)."
           ],
           practicePhrase: "I'm from Brazil and I'm ready to learn.",
+          sentenceBuilders: [
+            { pt: "Eu não estou com fome hoje.", words: ["I'm", "not", "hungry", "today."], answer: "I'm not hungry today." },
+            { pt: "Você está pronto para aprender?", words: ["Are", "you", "ready", "to", "learn?"], answer: "Are you ready to learn?" },
+            { pt: "Ela é professora e está aqui.", words: ["She", "is", "a", "teacher", "and", "she's", "here."], answer: "She is a teacher and she's here." }
+          ],
+          trapHunts: [
+            {
+              phrase: "I have 28 years old.",
+              isTrap: true,
+              fix: "I am 28 years old.",
+              why: "Armadilha clássica! Idade em inglês usa o verbo TO BE ('I am'), nunca 'have'."
+            },
+            {
+              phrase: "Are you cold right now?",
+              isTrap: false,
+              fix: "Are you cold right now?",
+              why: "Frase perfeita! Sensações como frio/calor usam 'to be' invertido na pergunta ('Are you...')."
+            },
+            {
+              phrase: "The coffee are very hot.",
+              isTrap: true,
+              fix: "The coffee is very hot.",
+              why: "Armadilha! 'The coffee' equivale a 'it' (singular), então exige 'is'."
+            },
+            {
+              phrase: "I have hungry after work.",
+              isTrap: true,
+              fix: "I am hungry after work.",
+              why: "Armadilha! Fome e sede em inglês usam 'I am hungry / thirsty', não 'have'."
+            }
+          ],
           activities: [
             {
               step: "Atividade 1 • Identificando quem fala",
@@ -1537,6 +1772,24 @@
             "💡 Dica rápida: localização de lugares sempre usa <em>ESTAR</em> (<em>El hotel está cerca</em>)."
           ],
           practicePhrase: "Soy de Brasil y estoy muy bien hoy.",
+          sentenceBuilders: [
+            { pt: "Sou do Brasil e estou pronto.", words: ["Soy", "de", "Brasil", "y", "estoy", "listo."], answer: "Soy de Brasil y estoy listo." },
+            { pt: "Onde está o banheiro, por favor?", words: ["¿Dónde", "está", "el", "baño,", "por", "favor?"], answer: "¿Dónde está el baño, por favor?" }
+          ],
+          trapHunts: [
+            {
+              phrase: "Estoy de Brasil.",
+              isTrap: true,
+              fix: "Soy de Brasil.",
+              why: "Armadilha! Origem é permanente, por isso usa SER ('Soy de Brasil')."
+            },
+            {
+              phrase: "El hotel está cerca de aquí.",
+              isTrap: false,
+              fix: "El hotel está cerca de aquí.",
+              why: "Correto! Localização sempre usa ESTAR ('está')."
+            }
+          ],
           activities: [
             {
               step: "Atividade 1 • Origem e identidade",
@@ -1652,6 +1905,24 @@
             "❌ <em>Je suis faim</em> → ✅ <strong>J'ai faim</strong> (Fome e sede também usam <em>avoir</em>)."
           ],
           practicePhrase: "Je suis prêt et nous sommes ici.",
+          sentenceBuilders: [
+            { pt: "Eu estou pronto hoje.", words: ["Je", "suis", "prêt", "aujourd'hui."], answer: "Je suis prêt aujourd'hui." },
+            { pt: "Nós somos amigos.", words: ["Nous", "sommes", "amis."], answer: "Nous sommes amis." }
+          ],
+          trapHunts: [
+            {
+              phrase: "Je suis 25 ans.",
+              isTrap: true,
+              fix: "J'ai 25 ans.",
+              why: "Armadilha! Idade em francês usa o verbo ter ('J'ai'), nunca 'être'."
+            },
+            {
+              phrase: "Nous sommes prêts.",
+              isTrap: false,
+              fix: "Nous sommes prêts.",
+              why: "Correto! Com 'nous', usamos 'sommes'."
+            }
+          ],
           activities: [
             {
               step: "Atividade 1 • Falando de você",
@@ -1753,6 +2024,24 @@
             "❌ <em>Ich habe 25 Jahre</em> → ✅ <strong>Ich bin 25 Jahre alt</strong> (Idade em alemão usa <em>sein</em>, como no inglês)."
           ],
           practicePhrase: "Ich bin bereit und wir sind hier.",
+          sentenceBuilders: [
+            { pt: "Eu estou pronto hoje.", words: ["Ich", "bin", "heute", "bereit."], answer: "Ich bin heute bereit." },
+            { pt: "Nós somos do Brasil.", words: ["Wir", "sind", "aus", "Brasilien."], answer: "Wir sind aus Brasilien." }
+          ],
+          trapHunts: [
+            {
+              phrase: "Ich habe 30 Jahre alt.",
+              isTrap: true,
+              fix: "Ich bin 30 Jahre alt.",
+              why: "Armadilha! Idade em alemão usa SEIN ('Ich bin...'), igual ao inglês."
+            },
+            {
+              phrase: "Wir sind bereit.",
+              isTrap: false,
+              fix: "Wir sind bereit.",
+              why: "Correto! Com 'wir', o verbo sein fica 'sind'."
+            }
+          ],
           activities: [
             {
               step: "Atividade 1 • Falando de você",
@@ -1997,6 +2286,15 @@
       model: "gemini-3.5-flash-lite",
       xp: 0,
       totalXp: 0,
+      spentXp: 0,
+      activeTheme: "default",
+      activeTitle: "🌱 Aprendiz",
+      unlockedShopItems: ["theme_default", "title_aprendiz"],
+      unlockedBadges: [],
+      trapComboBest: 0,
+      trapsSolved: 0,
+      buildersSolved: 0,
+      twistsSolved: 0,
       lastActiveDate: getTodayKey(),
       streak: 1,
       bestStreak: 1,
@@ -2027,6 +2325,13 @@
     let isPronRecording = false;
     let fallbackAudioPlayer = null;
     let lessonReturnTab = "hub";
+    let scenarioMood = "friendly";
+    let usedHintInScenario = false;
+    let activeTwist = null;
+    let twistCountInScenario = 0;
+    let builderSelections = {};
+    let builderShuffled = {};
+    let trapCombo = 0;
 
     function syncDailyProgress() {
       const today = getTodayKey();
@@ -2087,6 +2392,7 @@
     }
 
     function saveState() {
+      checkAndUnlockBadges();
       localStorage.setItem("vozviva_state_v1", JSON.stringify(state));
       renderHubStats();
     }
@@ -2105,6 +2411,137 @@
         state.initializedLangs[state.lang] = true;
         saveState();
       }
+    }
+
+    
+    // ======= CONQUISTAS, LOJINHA DE XP & TEMAS =======
+    const BADGES_CATALOG = [
+      { id: "first_talk", icon: "🗣️", name: "Quebra-Gelo", desc: "Fale 1 frase no Roleplay", check: s => (s.phrasesSpoken || 0) >= 1 },
+      { id: "builder_pro", icon: "🧩", name: "Arquiteto", desc: "Monte 2 frases na Aula", check: s => (s.buildersSolved || 0) >= 2 },
+      { id: "trap_hunter", icon: "🚨", name: "Caça-Armadilhas", desc: "Acerte 3 armadilhas", check: s => (s.trapsSolved || 0) >= 3 },
+      { id: "twist_hero", icon: "⚡", name: "Jogo de Cintura", desc: "Resolva 1 imprevisto", check: s => (s.twistsSolved || 0) >= 1 },
+      { id: "polyglot_100", icon: "🏅", name: "Centurião XP", desc: "Acumule 100 XP totais", check: s => (s.totalXp || 0) >= 100 },
+      { id: "fire_3", icon: "🔥", name: "Em Chamas", desc: "Sequência de 3 dias", check: s => (s.bestStreak || 1) >= 3 }
+    ];
+
+    const SHOP_CATALOG = [
+      { id: "theme_default", type: "theme", value: "default", name: "🎨 Tema Índigo Noturno", desc: "Visual clássico do VozViva AI", cost: 0 },
+      { id: "theme_emerald", type: "theme", value: "emerald", name: "🌿 Tema Esmeralda Neon", desc: "Destaque verde vibrante nos botões", cost: 60 },
+      { id: "theme_sunset", type: "theme", value: "sunset", name: "🌅 Tema Pôr do Sol", desc: "Energia laranja e dourada", cost: 100 },
+      { id: "theme_cyber", type: "theme", value: "cyber", name: "🔮 Tema Cyber Rosa", desc: "Estilo futurista neon", cost: 150 },
+      { id: "title_aprendiz", type: "title", value: "🌱 Aprendiz", desc: "Título inicial no painel", cost: 0 },
+      { id: "title_cacador", type: "title", value: "🚨 Caça-Armadilhas", desc: "Mostra que você não cai em tradução literal", cost: 80 },
+      { id: "title_mestre", type: "title", value: "🎙️ Voz Destemida", desc: "Para quem pratica falando sem medo", cost: 140 }
+    ];
+
+    function getSpendableXp() {
+      return Math.max(0, (state.totalXp || 0) - (state.spentXp || 0));
+    }
+
+    function applyActiveTheme() {
+      document.body.classList.remove("theme-emerald", "theme-sunset", "theme-cyber");
+      if (state.activeTheme && state.activeTheme !== "default") {
+        document.body.classList.add("theme-" + state.activeTheme);
+      }
+    }
+
+    function checkAndUnlockBadges() {
+      if (!Array.isArray(state.unlockedBadges)) state.unlockedBadges = [];
+      let newlyUnlocked = null;
+      BADGES_CATALOG.forEach(b => {
+        if (!state.unlockedBadges.includes(b.id) && b.check(state)) {
+          state.unlockedBadges.push(b.id);
+          newlyUnlocked = b;
+        }
+      });
+      if (newlyUnlocked) {
+        showToast(`🏆 Conquista desbloqueada: ${newlyUnlocked.icon} ${newlyUnlocked.name}!`);
+      }
+    }
+
+    function renderBadgesStrip() {
+      const el = document.getElementById("badgesStrip");
+      if (!el) return;
+      const unlocked = state.unlockedBadges || [];
+      el.innerHTML = BADGES_CATALOG.map(b => {
+        const isOpen = unlocked.includes(b.id);
+        return `
+          <div class="medal-card ${isOpen ? "unlocked" : ""}">
+            <div class="medal-ico">${isOpen ? b.icon : "🔒"}</div>
+            <div class="medal-name">${esc(b.name)}</div>
+            <div class="medal-desc">${esc(b.desc)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openShopModal() {
+      renderShopItems();
+      document.getElementById("shopModal")?.classList.add("open");
+    }
+
+    function closeShopModal() {
+      document.getElementById("shopModal")?.classList.remove("open");
+    }
+
+    function renderShopItems() {
+      const balEl = document.getElementById("shopBalanceLabel");
+      const listEl = document.getElementById("shopItemsList");
+      if (!listEl) return;
+      const balance = getSpendableXp();
+      if (balEl) balEl.textContent = `${balance} XP`;
+
+      const owned = state.unlockedShopItems || ["theme_default", "title_aprendiz"];
+      listEl.innerHTML = SHOP_CATALOG.map(item => {
+        const isOwned = owned.includes(item.id);
+        const isEquipped = (item.type === "theme" && state.activeTheme === item.value) ||
+                           (item.type === "title" && state.activeTitle === item.value);
+
+        let btnHtml = "";
+        if (isEquipped) {
+          btnHtml = `<span class="quest-progress-pill" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">✓ Ativo</span>`;
+        } else if (isOwned) {
+          btnHtml = `<button type="button" class="pill" onclick="equipShopItem('${item.id}')">Usar</button>`;
+        } else {
+          const canBuy = balance >= item.cost;
+          btnHtml = `<button type="button" class="pill" ${canBuy ? "" : "disabled style='opacity:0.45;'"} onclick="buyShopItem('${item.id}')">${item.cost} XP</button>`;
+        }
+
+        return `
+          <div class="shop-item">
+            <div>
+              <div style="font-weight:700; font-size:0.86rem;">${esc(item.name)}</div>
+              <div class="subtext" style="font-size:0.75rem;">${esc(item.desc)}</div>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buyShopItem(id) {
+      const item = SHOP_CATALOG.find(i => i.id === id);
+      if (!item) return;
+      if (getSpendableXp() < item.cost) {
+        showToast("XP insuficiente para este item.");
+        return;
+      }
+      state.spentXp = (state.spentXp || 0) + item.cost;
+      if (!Array.isArray(state.unlockedShopItems)) state.unlockedShopItems = [];
+      if (!state.unlockedShopItems.includes(id)) state.unlockedShopItems.push(id);
+      equipShopItem(id, true);
+      showToast(`🎉 Resgatado: ${item.name}!`);
+    }
+
+    function equipShopItem(id, silent = false) {
+      const item = SHOP_CATALOG.find(i => i.id === id);
+      if (!item) return;
+      if (item.type === "theme") state.activeTheme = item.value;
+      if (item.type === "title") state.activeTitle = item.value;
+      applyActiveTheme();
+      saveState();
+      renderShopItems();
+      if (!silent) showToast(`Aplicado: ${item.name}`);
     }
 
     // ======= UTILITÁRIOS & ÁUDIO (COM FALLBACK) =======
@@ -2270,6 +2707,8 @@
     }
 
     function openGuidedLesson() {
+      builderSelections = {};
+      builderShuffled = {};
       const activeSec = document.querySelector(".view-section.active");
       lessonReturnTab = activeSec && activeSec.id === "view-grammar" ? "grammar" : "hub";
       switchTab("lesson");
@@ -2285,6 +2724,10 @@
       const rank = Math.floor((state.totalXp || 0) / 150) + 1;
       document.getElementById("langPill").textContent = meta.flag;
       document.getElementById("globalRankLabel").textContent = `Nível ${rank} (${state.totalXp || 0} XP)`;
+      const spendEl = document.getElementById("spendableXpPill");
+      if (spendEl) spendEl.textContent = getSpendableXp();
+      const titleEl = document.getElementById("userTitleBadge");
+      if (titleEl) titleEl.textContent = state.activeTitle || "🌱 Aprendiz";
       document.getElementById("levelBadge").textContent = "CEFR " + state.level;
       document.getElementById("streakCount").textContent = state.streak;
       document.getElementById("bestStreakCount").textContent = state.bestStreak || state.streak;
@@ -2313,6 +2756,7 @@
       document.getElementById("headerModeLabel").textContent = modeLbl;
 
       renderDailyQuests();
+      renderBadgesStrip();
     }
 
     function renderDailyQuests() {
@@ -2360,15 +2804,29 @@
       activeScenario = scenarios.find(s => s.id === id) || scenarios[0];
       completedMissions = new Set();
       chatHistory = [];
+      usedHintInScenario = false;
+      activeTwist = null;
+      twistCountInScenario = 0;
+
+      const noHintPill = document.getElementById("noHintStatusPill");
+      if (noHintPill) {
+        noHintPill.textContent = "🎯 Bônus Sem Dicas ativo (+10 XP)";
+        noHintPill.style.color = "#6ee7b7";
+      }
+      dismissTwistBanner();
 
       document.getElementById("rpTitle").textContent = `${activeScenario.icon} ${activeScenario.title}`;
       document.getElementById("chatMessages").innerHTML = "";
       renderMissions();
       renderHints();
 
+      const moodIntro = getMoodOpenerPrefix();
+      const fullOpener = moodIntro.en ? `${moodIntro.en} ${activeScenario.opener}` : activeScenario.opener;
+      const fullOpenerPt = moodIntro.pt ? `${moodIntro.pt} ${activeScenario.openerPt}` : activeScenario.openerPt;
+
       switchTab("roleplay");
-      appendAiMessage(activeScenario.opener, activeScenario.openerPt);
-      speakText(activeScenario.opener, state.level === "A1" ? 0.85 : 1.0);
+      appendAiMessage(fullOpener, fullOpenerPt);
+      speakText(fullOpener, state.level === "A1" ? 0.85 : 1.0);
     }
 
     function renderMissions() {
@@ -2386,7 +2844,63 @@
       ).join("");
     }
 
+
+    const TWIST_EVENTS = {
+      "en-US": [
+        { label: "⚡ Imprevisto: A máquina de cartão caiu! Pergunte se aceita dinheiro ou explique.", keywords: ["cash", "money", "atm", "problem", "pay", "card", "sorry"], aiLine: "Oh no! Our card machine just went offline. Can you pay in cash or wait a minute?", aiPt: "Ah não! Nossa máquina de cartão acabou de cair. Você pode pagar em dinheiro ou esperar um minuto?" },
+        { label: "⚡ Imprevisto: O atendente entendeu errado! Corrija com educação.", keywords: ["actually", "sorry", "no", "meant", "not", "please", "want", "like"], aiLine: "Wait — just to double check, did you say two large espressos?", aiPt: "Espera — só para confirmar, você disse dois espressos grandes?" },
+        { label: "⚡ Imprevisto: Começou a chover forte lá fora! Comente o clima usando 'It is'.", keywords: ["it is", "it's", "raining", "rain", "cold", "weather", "wet"], aiLine: "Whoa, look outside! It is raining really hard all of a sudden!", aiPt: "Nossa, olha lá fora! Está chovendo muito forte de repente!" }
+      ],
+      "es-ES": [
+        { label: "⚡ Imprevisto: El datáfono no funciona! Responda sobre pagar en efectivo.", keywords: ["efectivo", "dinero", "problema", "tarjeta", "pagar"], aiLine: "¡Uy! El datáfono no funciona ahora. ¿Puedes pagar en efectivo?", aiPt: "Ops! A maquininha não funciona agora. Pode pagar em dinheiro?" }
+      ],
+      "fr-FR": [
+        { label: "⚡ Imprevisto: La machine à carte est en panne! Responda.", keywords: ["espèces", "especes", "carte", "problème", "payer"], aiLine: "Oh désolé ! La machine à carte est en panne. Vous avez des espèces ?", aiPt: "Oh desculpe! A máquina de cartão quebrou. Você tem dinheiro trocado?" }
+      ],
+      "de-DE": [
+        { label: "⚡ Imprevisto: Das Kartenlesegerät geht nicht! Responda.", keywords: ["bar", "geld", "karte", "problem", "zahlen"], aiLine: "Oh entschuldigung! Unser Kartenlesegerät funktioniert gerade nicht. Können Sie bar zahlen?", aiPt: "Oh desculpe! Nossa máquina de cartão não funciona agora. Pode pagar em dinheiro?" }
+      ]
+    };
+
+    function getMoodOpenerPrefix() {
+      if (state.lang !== "en-US") return { en: "", pt: "" };
+      if (scenarioMood === "rushed") return { en: "Hey, quick please — we've got a huge line today!", pt: "(Apressado) Ei, rapidinho por favor — estamos com uma fila enorme hoje!" };
+      if (scenarioMood === "strict") return { en: "Good day. Please speak clearly and accurately.", pt: "(Exigente) Bom dia. Por favor, fale com clareza e precisão." };
+      return { en: "", pt: "" };
+    }
+
+    function changeScenarioMood(val) {
+      scenarioMood = val;
+      const labels = { friendly: "Amigável 😊", rushed: "Apressado ⚡", strict: "Exigente 🧐" };
+      showToast(`Tom do personagem: ${labels[val] || val}`);
+    }
+
+    function dismissTwistBanner() {
+      document.getElementById("twistBanner")?.classList.remove("active");
+    }
+
+    function triggerManualTwist() {
+      const pool = TWIST_EVENTS[state.lang] || TWIST_EVENTS["en-US"];
+      const pick = pool[twistCountInScenario % pool.length];
+      twistCountInScenario++;
+      activeTwist = pick;
+      const banner = document.getElementById("twistBanner");
+      const txt = document.getElementById("twistBannerText");
+      if (banner && txt) {
+        txt.textContent = pick.label;
+        banner.classList.add("active");
+      }
+      appendAiMessage(pick.aiLine, pick.aiPt);
+      speakText(pick.aiLine, 0.95);
+    }
+
     function useHint(btn) {
+      usedHintInScenario = true;
+      const noHintPill = document.getElementById("noHintStatusPill");
+      if (noHintPill) {
+        noHintPill.textContent = "💡 Dica usada nesta missão";
+        noHintPill.style.color = "var(--muted)";
+      }
       const text = btn.textContent.replace(/^💡\s*/, "");
       const input = document.getElementById("chatInput");
       input.value = text;
@@ -2571,9 +3085,25 @@
       setTimeout(() => {
         appendAiMessage(result.reply, result.translation);
         speakText(result.reply, state.level === "A1" ? 0.85 : 1.0);
+        if (activeTwist && activeTwist.keywords.some(k => lower.includes(k))) {
+          activeTwist = null;
+          dismissTwistBanner();
+          state.twistsSolved = (state.twistsSolved || 0) + 1;
+          awardXp(15);
+          saveState();
+          showToast("⚡ Imprevisto resolvido! +15 XP extra!");
+        } else if (!activeTwist && twistCountInScenario === 0 && chatHistory.filter(m => m.role === "user").length === 2) {
+          triggerManualTwist();
+          return;
+        }
+
         if (completedMissions.size === activeScenario.missions.length) {
-          showToast("🎉 Missão 100% concluída! +25 XP bônus!");
-          awardXp(25);
+          const noHintBonus = usedHintInScenario ? 0 : 10;
+          const totalBonus = 25 + noHintBonus;
+          showToast(noHintBonus > 0
+            ? `🎉 Missão 100% + Bônus Sem Dicas! +${totalBonus} XP!`
+            : "🎉 Missão 100% concluída! +25 XP bônus!");
+          awardXp(totalBonus);
           saveState();
         }
       }, 350);
@@ -3511,7 +4041,164 @@ Responda APENAS um JSON válido com estas chaves:
             </div>
           `;
         }).join("")}
+
+        <h3 style="margin:18px 0 8px;">Passo 5 • 🧩 Monta-Frase Interativo</h3>
+        <p class="subtext" style="margin-bottom:10px;">Toque nas palavras na ordem certa para montar cada frase:</p>
+        ${(lesson.sentenceBuilders || []).map((sb, bIdx) => {
+          if (!builderSelections[bIdx]) builderSelections[bIdx] = [];
+          if (!builderShuffled[bIdx]) {
+            builderShuffled[bIdx] = [...sb.words].sort(() => Math.random() - 0.5);
+          }
+          return `
+            <div class="card" id="builderCard_${bIdx}">
+              <div style="font-size:0.76rem; color:#a5b4fc; font-weight:700; margin-bottom:4px;">Frase ${bIdx + 1} • Traduza montando:</div>
+              <div style="font-size:0.9rem; font-weight:600; margin-bottom:6px;">"${esc(sb.pt)}"</div>
+              <div class="builder-slots" id="builderSlots_${bIdx}">
+                <span class="subtext" style="font-size:0.76rem;">Toque nos blocos abaixo...</span>
+              </div>
+              <div class="word-bank" id="builderBank_${bIdx}">
+                ${builderShuffled[bIdx].map((w, wIdx) => `
+                  <button type="button" class="word-tile" data-bidx="${bIdx}" data-widx="${wIdx}" onclick="pickBuilderWord(${bIdx}, ${wIdx})">${esc(w)}</button>
+                `).join("")}
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="pill" onclick="checkBuilderSentence(${bIdx})">✅ Verificar Frase</button>
+                <button type="button" class="tool-btn" onclick="resetBuilderSentence(${bIdx})">↺ Limpar</button>
+              </div>
+              <div class="quiz-feedback-note" id="builderFeedback_${bIdx}"></div>
+            </div>
+          `;
+        }).join("")}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:18px 0 8px;">
+          <h3 style="margin:0;">Passo 6 • 🚨 Caça à Armadilha</h3>
+          <span class="combo-pill" id="trapComboPill">🔥 Combo x${trapCombo}</span>
+        </div>
+        <p class="subtext" style="margin-bottom:10px;">Descubra se a frase está natural ou se é uma armadilha traduzida ao pé da letra:</p>
+        ${(lesson.trapHunts || []).map((th, tIdx) => `
+          <div class="card" id="trapCard_${tIdx}">
+            <div style="font-size:0.74rem; color:var(--warning); font-weight:700; margin-bottom:4px;">Analise a frase #${tIdx + 1}:</div>
+            <div style="font-size:0.98rem; font-weight:700; color:#fff; background:var(--surface-2); padding:10px 12px; border-radius:10px; border:1px solid var(--border);">
+              "${esc(th.phrase)}"
+            </div>
+            <div class="trap-choice-row">
+              <button type="button" class="trap-btn ok" onclick="answerTrapHunt(${tIdx}, false, this)">✅ Natural e Correta</button>
+              <button type="button" class="trap-btn bad" onclick="answerTrapHunt(${tIdx}, true, this)">🚨 É Armadilha!</button>
+            </div>
+            <div class="quiz-feedback-note" id="trapFeedback_${tIdx}"></div>
+          </div>
+        `).join("")}
       `;
+    }
+
+    function pickBuilderWord(bIdx, wIdx) {
+      const sel = builderSelections[bIdx] || [];
+      if (sel.includes(wIdx)) return;
+      sel.push(wIdx);
+      builderSelections[bIdx] = sel;
+      refreshBuilderUi(bIdx);
+    }
+
+    function removeBuilderWord(bIdx, posInSel) {
+      const sel = builderSelections[bIdx] || [];
+      sel.splice(posInSel, 1);
+      builderSelections[bIdx] = sel;
+      refreshBuilderUi(bIdx);
+    }
+
+    function resetBuilderSentence(bIdx) {
+      builderSelections[bIdx] = [];
+      const fb = document.getElementById(`builderFeedback_${bIdx}`);
+      if (fb) fb.classList.remove("open");
+      refreshBuilderUi(bIdx);
+    }
+
+    function refreshBuilderUi(bIdx) {
+      const slotsEl = document.getElementById(`builderSlots_${bIdx}`);
+      const bankEl = document.getElementById(`builderBank_${bIdx}`);
+      const words = builderShuffled[bIdx] || [];
+      const sel = builderSelections[bIdx] || [];
+      if (!slotsEl || !bankEl) return;
+
+      if (sel.length === 0) {
+        slotsEl.innerHTML = `<span class="subtext" style="font-size:0.76rem;">Toque nos blocos abaixo...</span>`;
+      } else {
+        slotsEl.innerHTML = sel.map((wIdx, pos) => `
+          <button type="button" class="word-tile selected" onclick="removeBuilderWord(${bIdx}, ${pos})">${esc(words[wIdx])}</button>
+        `).join("");
+      }
+
+      bankEl.querySelectorAll(".word-tile").forEach(btn => {
+        const wIdx = parseInt(btn.dataset.widx, 10);
+        btn.disabled = sel.includes(wIdx);
+      });
+    }
+
+    function checkBuilderSentence(bIdx) {
+      const lesson = LANG_META[state.lang]?.guidedLesson;
+      const sb = lesson?.sentenceBuilders?.[bIdx];
+      if (!sb) return;
+      const words = builderShuffled[bIdx] || [];
+      const sel = builderSelections[bIdx] || [];
+      const built = sel.map(i => words[i]).join(" ").trim();
+      const fb = document.getElementById(`builderFeedback_${bIdx}`);
+      if (!built) {
+        showToast("Toque nas palavras para montar a frase primeiro.");
+        return;
+      }
+
+      const normBuilt = built.toLowerCase().replace(/[.!?]+$/g, "");
+      const normTarget = sb.answer.toLowerCase().replace(/[.!?]+$/g, "");
+      const isRight = normBuilt === normTarget;
+
+      if (fb) {
+        fb.classList.add("open");
+        fb.style.borderLeftColor = isRight ? "var(--accent)" : "var(--danger)";
+        fb.innerHTML = isRight
+          ? `🎉 Perfeito! <strong>"${esc(sb.answer)}"</strong> (+12 XP)`
+          : `Quase! Você montou: <em>"${esc(built)}"</em>.<br/>Ordem ideal: <strong>"${esc(sb.answer)}"</strong>`;
+      }
+
+      if (isRight) {
+        state.buildersSolved = (state.buildersSolved || 0) + 1;
+        awardXp(12);
+        saveState();
+        speakText(sb.answer, 0.92);
+        showToast("🧩 Frase montada! +12 XP");
+      }
+    }
+
+    function answerTrapHunt(tIdx, userGuessedTrap, btn) {
+      const lesson = LANG_META[state.lang]?.guidedLesson;
+      const th = lesson?.trapHunts?.[tIdx];
+      if (!th) return;
+
+      btn.parentElement.querySelectorAll("button").forEach(b => b.disabled = true);
+      const isCorrect = userGuessedTrap === th.isTrap;
+      const fb = document.getElementById(`trapFeedback_${tIdx}`);
+
+      if (isCorrect) {
+        trapCombo += 1;
+        state.trapComboBest = Math.max(state.trapComboBest || 0, trapCombo);
+        state.trapsSolved = (state.trapsSolved || 0) + 1;
+        const bonus = trapCombo >= 2 ? 15 : 10;
+        awardXp(bonus);
+        saveState();
+        speakText(th.fix, 0.92);
+        showToast(`🚨 Acertou! Combo x${trapCombo} (+${bonus} XP)`);
+      } else {
+        trapCombo = 0;
+        showToast("Ops! Caiu na armadilha — veja a dica abaixo.");
+      }
+
+      const comboPill = document.getElementById("trapComboPill");
+      if (comboPill) comboPill.textContent = `🔥 Combo x${trapCombo}`;
+
+      if (fb) {
+        fb.classList.add("open");
+        fb.style.borderLeftColor = isCorrect ? "var(--accent)" : "var(--warning)";
+        fb.innerHTML = `${isCorrect ? "✅ <strong>Boa leitura!</strong>" : "⚠️ <strong>Atenção!</strong>"} ${esc(th.why)}<br/>Forma natural: <strong>"${esc(th.fix)}"</strong>`;
+      }
     }
 
     function checkGuidedActivity(btn, isCorrect, noteId) {
@@ -3779,6 +4466,7 @@ Responda APENAS um JSON válido com estas chaves:
     });
 
     // ======= INICIALIZAÇÃO =======
+    applyActiveTheme();
     syncDailyProgress();
     ensureStarterCards();
     saveState();
