@@ -3086,9 +3086,39 @@ Frase: "${ptText}"`;
 
     let deferredInstallPrompt = null;
 
+    function isAppInStandaloneMode() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function applyInstalledStateToButton() {
+      const btn = document.getElementById("installPwaBtn");
+      if (!btn) return;
+      btn.style.display = "inline-flex";
+      btn.disabled = true;
+      btn.style.opacity = "0.65";
+      btn.style.cursor = "default";
+      btn.textContent = "✅ Já instalado";
+    }
+
+    function hideInstallButton() {
+      const btn = document.getElementById("installPwaBtn");
+      if (!btn) return;
+      btn.style.display = "none";
+      btn.disabled = false;
+      btn.style.opacity = "";
+      btn.style.cursor = "";
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
+      if (isAppInStandaloneMode()) {
+        applyInstalledStateToButton();
+        return;
+      }
       const btn = document.getElementById("installPwaBtn");
       if (btn) btn.style.display = "inline-flex";
     });
@@ -3099,11 +3129,25 @@ Frase: "${ptText}"`;
       const { outcome } = await deferredInstallPrompt.userChoice;
       if (outcome === "accepted") {
         showToast("📲 VozViva AI adicionado à sua tela inicial!");
+        if (isAppInStandaloneMode()) {
+          applyInstalledStateToButton();
+        } else {
+          hideInstallButton();
+        }
+      } else {
+        hideInstallButton();
       }
       deferredInstallPrompt = null;
-      const btn = document.getElementById("installPwaBtn");
-      if (btn) btn.style.display = "none";
     }
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (isAppInStandaloneMode()) {
+        applyInstalledStateToButton();
+      } else {
+        hideInstallButton();
+      }
+    });
 
     // ======= INICIALIZAÇÃO =======
     syncDailyProgress();
@@ -3112,6 +3156,12 @@ Frase: "${ptText}"`;
     renderHubStats();
     renderScenarios();
     openOnboarding(false);
+
+    if (isAppInStandaloneMode()) {
+      applyInstalledStateToButton();
+    } else {
+      hideInstallButton();
+    }
 
     (function setupAppIconAndManifest() {
       try {
