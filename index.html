@@ -1164,7 +1164,7 @@
     </div>
   </div>
   
-    <!-- First-Visit Onboarding Modal -->
+  <!-- First-Visit Onboarding Modal -->
   <div class="modal-backdrop" id="onboardingModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1172,7 +1172,7 @@
         <button type="button" class="pill" onclick="closeOnboarding()">✕</button>
       </div>
       <p class="subtext" style="margin-bottom:12px;">
-        Antes de começar, siga estes passos rápidos para o áudio e o microfone funcionarem perfeitamente:
+        Antes de começar, siga estes passos rápidos para o áudio, o microfone e o atalho funcionarem perfeitamente:
       </p>
 
       <div class="pron-target-box" style="margin-bottom:10px;">
@@ -1184,13 +1184,24 @@
         </p>
       </div>
 
-      <div class="pron-target-box" style="margin-bottom:14px;">
+      <div class="pron-target-box" style="margin-bottom:10px;">
         <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">2. Como usar o app no dia a dia</div>
         <p class="subtext">
-          • <strong>Conversar:</strong> escolha uma missão, fale no 🎙️ ou digite e veja correções naturais.<br/>
+          • <strong>Conversar:</strong> escolha uma missão, toque no 🎙️ e fale ou digite e veja correções naturais.<br/>
           • <strong>Sílabas &amp; Fala:</strong> pratique a pronúncia com sílaba tônica destacada e comparação palavra por palavra.<br/>
           • <strong>Flashcards e Lab &amp; Tradutor:</strong> revise cards no ritmo SRS e traduza frases com leitura em voz alta.
         </p>
+      </div>
+
+      <div class="pron-target-box" style="margin-bottom:14px;">
+        <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">3. Como instalar ou criar atalho na tela inicial</div>
+        <p class="subtext">
+          • <strong>No Android (Google Chrome):</strong> toque nos <strong>três pontinhos (⋮)</strong> no canto superior direito do navegador e selecione <strong>Adicionar à tela inicial</strong> (ou <strong>Instalar aplicativo</strong>).<br/>
+          • <strong>No iPhone / iPad (Safari):</strong> toque no ícone de <strong>Compartilhar (□↑)</strong> na barra inferior e escolha <strong>Adicionar à Tela de Início</strong>.
+        </p>
+        <button type="button" class="pill" id="installPwaBtn" onclick="triggerPwaInstall()" style="display:none; margin-top:8px; width:100%; justify-content:center; border-color:var(--accent); color:#6ee7b7;">
+          📲 Instalar Aplicativo Agora
+        </button>
       </div>
 
       <button type="button" class="btn-primary" onclick="closeOnboarding()">Entendi, começar a usar</button>
