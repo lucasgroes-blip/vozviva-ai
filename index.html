@@ -876,12 +876,10 @@
       text-align: center;
     }
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
-    /* Garante que títulos não fiquem pretos */
     h1, h2, h3, .card-title, .scenario-title {
       color: #f8fafc !important;
     }
 
-    /* Compacta os botões do topo para não quebrar em 2 linhas */
     .topbar-actions {
       gap: 5px !important;
     }
@@ -1230,6 +1228,17 @@
         },
         scenarios: [
           {
+            id: "intro_be", icon: "👋", title: "Apresentações & To Be", desc: "Diga quem é, de onde vem e como está",
+            opener: "Hi there! I'm Sam. Nice to meet you! What's your name, and how are you doing today?",
+            openerPt: "Oi! Eu sou o Sam. Prazer em conhecer você! Qual é o seu nome e como você está hoje?",
+            missions: [
+              { id: "identity", text: "Dizer nome ou quem você é", keywords: ["name", "i'm", "im", "am", "my", "call", "student", "developer", "from"] },
+              { id: "origin_state", text: "Dizer de onde é ou como está", keywords: ["brazil", "brasil", "from", "good", "fine", "great", "tired", "happy", "ready", "ok", "okay"] },
+              { id: "describe", text: "Descrever alguém ou algo (is/are)", keywords: ["is", "are", "very", "nice", "busy", "cold", "hot", "here", "friendly", "new"] }
+            ],
+            hints: ["I'm Lucas, and I'm doing great!", "I'm from Brazil. How are you?", "The weather is nice and I'm ready."]
+          },
+          {
             id: "cafe", icon: "☕", title: "Cafeteria em NY", desc: "Peça bebida, tamanho e pergunte o preço",
             opener: "Hello! Welcome to Blue Note Café. What can I get for you today?",
             openerPt: "Olá! Bem-vindo ao Blue Note Café. O que posso servir para você hoje?",
@@ -1322,9 +1331,20 @@
           "hola": "olá", "café": "café", "por": "por", "favor": "favor", "grande": "grande",
           "cuánto": "quanto", "cuesta": "custa", "reserva": "reserva", "habitación": "quarto",
           "soy": "sou", "eres": "és/é", "es": "é", "somos": "somos", "son": "são",
-          "estoy": "estou", "estás": "estás/está", "está": "está", "estamos": "estamos", "están": "estão"
+          "estoy": "estou", "estás": "estás/está", "está": "está", "estamos": "estamos", "están": "están"
         },
         scenarios: [
+          {
+            id: "intro_be", icon: "👋", title: "Presentación y Ser/Estar", desc: "Diga quem é, de onde vem e como está",
+            opener: "¡Hola! Soy Sofía. ¡Mucho gusto! ¿Cómo te llamas y cómo estás hoy?",
+            openerPt: "Oi! Eu sou a Sofía. Muito prazer! Como você se chama e como você está hoje?",
+            missions: [
+              { id: "identity", text: "Decir nombre o de dónde eres", keywords: ["soy", "llamo", "brasil", "de"] },
+              { id: "state", text: "Decir cómo estás (estar)", keywords: ["estoy", "bien", "cansado", "cansada", "contento", "listo"] },
+              { id: "describe", text: "Describir algo o a alguien", keywords: ["es", "son", "muy", "bonito", "tranquilo", "aquí"] }
+            ],
+            hints: ["Soy Lucas y estoy muy bien.", "Soy de Brasil. ¿Y tú cómo estás?", "El día está muy agradable."]
+          },
           {
             id: "cafe", icon: "☕", title: "Cafetería en Madrid", desc: "Peça café, tamanho e a conta",
             opener: "¡Hola! Bienvenido. ¿Qué te pongo hoy?",
@@ -1383,6 +1403,17 @@
         },
         scenarios: [
           {
+            id: "intro_be", icon: "👋", title: "Présentation et Être", desc: "Diga quem é, de onde vem e como está",
+            opener: "Bonjour ! Je m'appelle Camille. Enchanté ! Comment tu t'appelles et ça va ?",
+            openerPt: "Olá! Eu me chamo Camille. Prazer! Como você se chama e tudo bem?",
+            missions: [
+              { id: "identity", text: "Dire nom ou origine", keywords: ["suis", "appelle", "brésil", "bresil", "viens"] },
+              { id: "state", text: "Dire comment ça va / état", keywords: ["bien", "va", "prêt", "pret", "fatigué", "content"] },
+              { id: "describe", text: "Utiliser être (suis/est/sommes)", keywords: ["suis", "est", "sommes", "ici", "sympa"] }
+            ],
+            hints: ["Je suis Lucas, ça va très bien !", "Je suis du Brésil. Et toi ?", "Nous sommes prêts pour commencer."]
+          },
+          {
             id: "cafe", icon: "🥐", title: "Boulangerie em Paris", desc: "Peça croissant, café e pague",
             opener: "Bonjour ! Bienvenue. Qu'est-ce que je vous sers aujourd'hui ?",
             openerPt: "Olá! Bem-vindo. O que lhe sirvo hoje?",
@@ -1425,6 +1456,17 @@
           "bin": "sou/estou", "bist": "és/estás", "ist": "é/está", "sind": "somos/estamos/são", "seid": "sois/estais"
         },
         scenarios: [
+          {
+            id: "intro_be", icon: "👋", title: "Vorstellung und Sein", desc: "Diga quem é, de onde vem e como está",
+            opener: "Hallo! Ich bin Lukas. Freut mich! Wie heißt du und wie geht es dir?",
+            openerPt: "Olá! Eu sou o Lukas. Prazer! Como você se chama e como você está?",
+            missions: [
+              { id: "identity", text: "Namen oder Herkunft nennen", keywords: ["bin", "heiße", "heisse", "brasilien", "aus"] },
+              { id: "state", text: "Befinden nennen (gut / müde)", keywords: ["gut", "müde", "mude", "bereit", "hier"] },
+              { id: "describe", text: "Sein nutzen (bin / ist / sind)", keywords: ["bin", "ist", "sind", "sehr", "schön", "schon"] }
+            ],
+            hints: ["Ich bin Lucas und ich komme aus Brasilien.", "Mir geht es gut, danke! Und dir?", "Wir sind bereit."]
+          },
           {
             id: "cafe", icon: "🥨", title: "Café em Berlim", desc: "Faça seu pedido em alemão",
             opener: "Hallo! Was möchten Sie heute bestellen?",
@@ -2189,10 +2231,29 @@
       }, 350);
     }
 
-    // ======= MOTOR DEMO INTELIGENTE (SEM API) =======
+    // ======= MOTOR DEMO CONVERSACIONAL (COM FLUXO DE DIÁLOGO) =======
+    function extractNameFromText(text) {
+      const m = text.match(/\b(?:i am|i'm|im|my name is|me llamo|soy|je suis|je m'appelle|ich bin|ich heiße|ich heisse)\s+([a-záàâãéêíóôõúüçñöäß]{2,20})/i);
+      if (!m) return "";
+      const candidate = m[1];
+      const stopWords = ["from", "a", "an", "the", "good", "fine", "great", "here", "ready", "tired", "happy", "ok", "okay", "bien", "muy", "de", "du", "aus", "gut", "müde", "mude"];
+      if (stopWords.includes(candidate.toLowerCase())) return "";
+      return candidate.charAt(0).toUpperCase() + candidate.slice(1).toLowerCase();
+    }
+
+    function pickVariant(variants, turnIndex) {
+      return variants[Math.abs(turnIndex) % variants.length];
+    }
+
     function runLocalDemoTutor(text) {
       const lower = text.toLowerCase().trim();
-      let feedback = { hasError: false, explanation: "Boa estrutura! Continuamos." };
+      const userTurnsCount = chatHistory.filter(m => m.role === "user").length;
+      const lastAiMsg = [...chatHistory].reverse().find(m => m.role === "assistant")?.content.toLowerCase() || "";
+      const extractedName = extractNameFromText(text);
+      const askedBack = /\b(how about you|and you|what about you|y tú|et toi|und dir|und sie|how are you)\b/.test(lower);
+      const saysThanksOrBye = /\b(thanks|thank you|bye|goodbye|see you|gracias|adiós|adios|merci|au revoir|danke|tschüss|tschuss)\b/.test(lower);
+
+      let feedback = { hasError: false, explanation: "Boa frase! A conversa segue naturalmente." };
 
       if (state.lang === "en-US") {
         if (/\bi want\b/.test(lower) && !lower.includes("want to know")) {
@@ -2201,14 +2262,14 @@
             hasError: true,
             corrected,
             ptMeaning: text,
-            explanation: "'I want' pode soar direto demais. Usar 'I'd like' (eu gostaria) é o padrão natural em atendimento."
+            explanation: "Em atendimento, 'I'd like' soa mais natural e educado do que 'I want'."
           };
-        } else if (lower.includes("how much cost")) {
+        } else if (/\bhow much cost\b/.test(lower)) {
           feedback = {
             hasError: true,
             corrected: "How much does it cost?",
             ptMeaning: "Quanto custa isso?",
-            explanation: "Em perguntas no presente em inglês, lembre do auxiliar 'does': 'How much does it cost?'."
+            explanation: "Na pergunta no presente com 'it/this', usamos o auxiliar 'does': 'How much does it cost?'."
           };
         } else if (/\bi have (\d+) years\b/.test(lower)) {
           feedback = {
@@ -2222,86 +2283,171 @@
             hasError: true,
             corrected: "I agree.",
             ptMeaning: "Eu concordo.",
-            explanation: "'Agree' já é um verbo em inglês, portanto não leva 'am' antes."
+            explanation: "'Agree' já é verbo, então dizemos 'I agree' sem 'am'."
           };
         } else if (/\b(he|she|it) are\b/.test(lower)) {
           feedback = {
             hasError: true,
             corrected: text.replace(/\b(he|she|it) are\b/i, "$1 is"),
             ptMeaning: text,
-            explanation: "Com he, she ou it no presente, o verbo to be é 'is' (não 'are')."
+            explanation: "Com he, she ou it no presente, usamos 'is' (não 'are')."
           };
         } else if (/\b(we|they) is\b/.test(lower)) {
           feedback = {
             hasError: true,
             corrected: text.replace(/\b(we|they) is\b/i, "$1 are"),
             ptMeaning: text,
-            explanation: "Com we ou they no presente, o verbo to be é 'are' (não 'is')."
+            explanation: "Com we ou they no presente, usamos 'are' (não 'is')."
+          };
+        } else if (/\b(i) (is|are)\b/.test(lower)) {
+          feedback = {
+            hasError: true,
+            corrected: text.replace(/\b(i) (is|are)\b/i, "I am"),
+            ptMeaning: text,
+            explanation: "Com 'I', a forma correta do verbo to be no presente é 'am' (ou 'I'm')."
           };
         } else if (text.trim().split(/\s+/).length >= 3 && !/[.!?]$/.test(text.trim())) {
           feedback = {
             hasError: true,
             corrected: `${text.trim()}.`,
             ptMeaning: text,
-            explanation: "Boa frase! Finalize com pontuação adequada para manter clareza na escrita."
+            explanation: "Boa estrutura! Adicione pontuação final para deixar a frase completa."
           };
         }
       }
 
-      let reply = "Got it! Tell me a bit more so I can help you.";
-      let translation = "Entendi! Me diga um pouco mais para eu poder ajudar.";
+      let reply = "";
+      let translation = "";
 
       if (state.lang === "en-US") {
-        if (activeScenario.id === "cafe") {
-          if (lower.includes("price") || lower.includes("much") || lower.includes("card")) {
-            reply = "That will be $5.50. You can tap your card right here. Anything else?";
-            translation = "Vai dar 5 dólares e 50 centavos. Pode aproximar seu cartão aqui. Mais alguma coisa?";
-          } else if (lower.includes("small") || lower.includes("medium") || lower.includes("large")) {
-            reply = "Great choice! I'll make a medium one right away. Would you like to pay by card or cash?";
-            translation = "Ótima escolha! Vou preparar um médio agora mesmo. Gostaria de pagar no cartão ou dinheiro?";
+        if (saysThanksOrBye && completedMissions.size >= 2) {
+          reply = "You're very welcome! That was a great conversation. See you next time!";
+          translation = "De nada! Foi uma ótima conversa. Até a próxima!";
+        } else if (activeScenario.id === "intro_be") {
+          const namePart = extractedName ? `${extractedName}, ` : "";
+          if (!completedMissions.has("identity") || (extractedName && userTurnsCount <= 2 && !completedMissions.has("origin_state"))) {
+            reply = `${namePart}great to meet you! Where are you from, and how are you feeling today?`;
+            translation = `${extractedName ? extractedName + ", " : ""}muito prazer! De onde você é e como você está se sentindo hoje?`;
+          } else if (!completedMissions.has("origin_state")) {
+            reply = `Nice! ${askedBack ? "I'm doing great too, thanks for asking! " : ""}Can you describe someone or something around you using 'is' or 'are'?`;
+            translation = `Legal! ${askedBack ? "Eu também estou ótimo, obrigado por perguntar! " : ""}Pode descrever alguém ou algo perto de você usando 'is' ou 'are'?`;
+          } else if (!completedMissions.has("describe")) {
+            reply = `${askedBack ? "I'm doing well, thanks! " : ""}Love that description! Tell me one more thing about your day or your goals.`;
+            translation = `${askedBack ? "Estou bem, obrigado! " : ""}Adorei essa descrição! Me conte mais uma coisa sobre o seu dia ou seus objetivos.`;
           } else {
-            reply = "Sure thing! What size would you like: small, medium, or large?";
-            translation = "Com certeza! Qual tamanho você gostaria: pequeno, médio ou grande?";
+            reply = pickVariant([
+              "You're using 'am', 'is', and 'are' really naturally! What else would you like to talk about?",
+              "Awesome! Your introductions sound super clear. Want to keep chatting or try another mission?"
+            ], userTurnsCount);
+            translation = pickVariant([
+              "Você está usando 'am', 'is' e 'are' com muita naturalidade! Sobre o que mais você quer falar?",
+              "Incrível! Suas apresentações soam bem claras. Quer continuar conversando ou testar outra missão?"
+            ], userTurnsCount);
+          }
+        } else if (activeScenario.id === "cafe") {
+          const mentionsPrice = /\b(much|price|cost|pay|card|cash|total|check)\b/.test(lower);
+          const mentionsSize = /\b(small|medium|large|big|tall|grande)\b/.test(lower);
+          const mentionsOrder = /\b(coffee|latte|tea|espresso|cappuccino|water|juice|order|like|get)\b/.test(lower);
+
+          if (mentionsPrice || lastAiMsg.includes("pay by card") || lastAiMsg.includes("$5.50")) {
+            reply = "That comes to $5.50. Tap your card whenever you're ready — can I get anything else for you?";
+            translation = "Isso dá 5 dólares e 50 centavos. Pode aproximar o cartão quando quiser — posso trazer mais alguma coisa?";
+          } else if (mentionsSize || lastAiMsg.includes("what size")) {
+            reply = "A medium sounds great! I'll prepare that for you right now. Would you like to pay by card or cash, or ask the price?";
+            translation = "Um médio parece ótimo! Já preparo isso para você. Gostaria de pagar no cartão ou dinheiro, ou perguntar o preço?";
+          } else if (mentionsOrder || !completedMissions.has("order")) {
+            reply = "Sure thing! What size would you like for that — small, medium, or large?";
+            translation = "Com certeza! Qual tamanho você gostaria para isso — pequeno, médio ou grande?";
+          } else {
+            reply = pickVariant([
+              "Got it! Do you want to pick a size or ask how much it is?",
+              "Sure! Anything else on your mind for your order today?"
+            ], userTurnsCount);
+            translation = pickVariant([
+              "Entendi! Quer escolher um tamanho ou perguntar quanto custa?",
+              "Com certeza! Mais alguma coisa em mente para o seu pedido hoje?"
+            ], userTurnsCount);
           }
         } else if (activeScenario.id === "hotel") {
-          if (lower.includes("breakfast") || lower.includes("wifi")) {
-            reply = "Breakfast is served from 7 to 10 AM on the first floor, and the Wi-Fi password is on your key card!";
-            translation = "O café da manhã é servido das 7h às 10h no primeiro andar, e a senha do Wi-Fi está no cartão da chave!";
-          } else if (lower.includes("quiet") || lower.includes("floor")) {
-            reply = "Absolutely, I found a very quiet room on the 8th floor for you. Do you have questions about breakfast?";
-            translation = "Com certeza, encontrei um quarto bem silencioso no 8º andar para você. Tem dúvidas sobre o café?";
+          const mentionsBreakfast = /\b(breakfast|wifi|wi-fi|password|time|included|floor)\b/.test(lower);
+          const mentionsQuiet = /\b(quiet|floor|view|silent|nice|room)\b/.test(lower);
+
+          if (mentionsBreakfast || lastAiMsg.includes("breakfast is served")) {
+            reply = "Breakfast runs from 7 to 10 AM downstairs, and your key card is all set. Need anything else before heading up?";
+            translation = "O café da manhã vai das 7h às 10h no térreo, e seu cartão-chave está pronto. Precisa de mais algo antes de subir?";
+          } else if (mentionsQuiet || lastAiMsg.includes("quiet room")) {
+            reply = "I've got a quiet room on the 8th floor ready for you. Do you want to check breakfast hours or Wi-Fi?";
+            translation = "Separei um quarto silencioso no 8º andar para você. Quer conferir o horário do café ou o Wi-Fi?";
           } else {
-            reply = "I see your reservation right here! Would you prefer a quiet room on a higher floor?";
-            translation = "Estou vendo sua reserva aqui! Você prefere um quarto silencioso em um andar mais alto?";
+            reply = "Perfect, I found your reservation! Would you like a quiet room, and do you have questions about breakfast or Wi-Fi?";
+            translation = "Perfeito, encontrei sua reserva! Você gostaria de um quarto silencioso e tem dúvidas sobre café da manhã ou Wi-Fi?";
           }
         } else if (activeScenario.id === "airport") {
-          if (lower.includes("hotel") || lower.includes("staying")) {
-            reply = "Thank you, everything looks good. Enjoy your stay in the city!";
-            translation = "Obrigado, está tudo certo. Aproveite sua estadia na cidade!";
-          } else if (lower.includes("day") || lower.includes("week")) {
-            reply = "Okay, ten days. And where will you be staying during your trip?";
-            translation = "Certo, dez dias. E onde você ficará hospedado durante a viagem?";
+          const mentionsStay = /\b(hotel|staying|airbnb|friend|downtown|address)\b/.test(lower);
+          const mentionsDays = /\b(day|days|week|weeks|month|until)\b/.test(lower);
+
+          if (mentionsStay || lastAiMsg.includes("where will you be staying")) {
+            reply = "Everything looks clear. Have a safe and pleasant trip!";
+            translation = "Tudo certo por aqui. Tenha uma viagem tranquila e agradável!";
+          } else if (mentionsDays || lastAiMsg.includes("how many days")) {
+            reply = "Got it. And where will you be staying during your visit?";
+            translation = "Entendido. E onde você vai ficar hospedado durante a visita?";
           } else {
-            reply = "Welcome! How many days are you planning to stay?";
-            translation = "Bem-vindo! Quantos dias você pretende ficar?";
+            reply = "Thanks for letting me know! How many days are you staying, and where will you be?";
+            translation = "Obrigado por avisar! Quantos dias você vai ficar e onde vai estar?";
           }
         } else {
-          reply = "That sounds very solid! What would you say is your biggest strength when working in a team?";
-          translation = "Parece muito sólido! Qual você diria que é seu maior ponto forte trabalhando em equipe?";
+          const mentionsAsk = /\b(team|culture|next|challenge|expect|day|question|hour|salary)\b/.test(lower);
+          const mentionsStrength = /\b(fast|learn|team|problem|communication|detail|organized|strength)\b/.test(lower);
+
+          if (mentionsAsk || userTurnsCount >= 3) {
+            reply = "Great question! Our team values clear communication and ownership. We'll be in touch with next steps soon!";
+            translation = "Ótima pergunta! Nossa equipe valoriza comunicação clara e autonomia. Entraremos em contato com os próximos passos em breve!";
+          } else if (mentionsStrength) {
+            reply = "That's a strong point. Do you have any questions for me about the team or a typical day here?";
+            translation = "Esse é um ponto forte. Você tem alguma pergunta para mim sobre a equipe ou um dia típico aqui?";
+          } else {
+            reply = "Thanks for sharing that! What would you say is your biggest strength, or what would you like to ask about the role?";
+            translation = "Obrigado por compartilhar! Qual você diria que é seu maior ponto forte ou o que gostaria de perguntar sobre a vaga?";
+          }
         }
       } else if (state.lang === "es-ES") {
-        if (lower.includes("cuánto") || lower.includes("cuenta") || lower.includes("tarjeta")) {
+        const namePart = extractedName ? `${extractedName}, ` : "";
+        if (activeScenario.id === "intro_be") {
+          if (!completedMissions.has("identity")) {
+            reply = `${namePart}¡qué gusto! ¿De dónde eres y cómo estás hoy?`;
+            translation = `${extractedName ? extractedName + ", " : ""}que prazer! De onde você é e como você está hoje?`;
+          } else if (!completedMissions.has("state")) {
+            reply = `${askedBack ? "¡Yo estoy muy bien, gracias! " : ""}Me alegra saberlo. ¿Cómo describirías tu día o el lugar donde estás usando 'es' o 'está'?`;
+            translation = `${askedBack ? "Eu estou muito bem, obrigado! " : ""}Fico feliz em saber. Como você descreveria seu dia ou o lugar onde está usando 'es' ou 'está'?`;
+          } else {
+            reply = "¡Muy bien! Sigamos practicando ser y estar. ¿De qué más te gustaría hablar?";
+            translation = "Muito bem! Vamos continuar praticando ser e estar. Sobre o que mais você gostaria de falar?";
+          }
+        } else if (/\b(cuánto|cuenta|pagar|tarjeta|efectivo)\b/.test(lower)) {
           reply = "Son 4 euros con 50. Puedes pagar con tarjeta aquí mismo. ¿Deseas algo más?";
           translation = "São 4 euros e 50. Você pode pagar com cartão aqui mesmo. Deseja algo mais?";
-        } else if (lower.includes("desayuno") || lower.includes("hora") || lower.includes("wifi")) {
+        } else if (/\b(desayuno|hora|wifi)\b/.test(lower)) {
           reply = "El desayuno es de 7:30 a 10:30 en la planta baja y el Wi-Fi no tiene contraseña.";
           translation = "O café da manhã é das 7h30 às 10h30 no térreo e o Wi-Fi não tem senha.";
         } else {
-          reply = "¡Perfecto! ¿De qué tamaño lo quieres o necesitas algo más?";
-          translation = "Perfeito! De qual tamanho você quer ou precisa de mais alguma coisa?";
+          reply = "¡Perfecto! ¿De qué tamaño lo quieres o necesitas pedir algo más?";
+          translation = "Perfeito! De qual tamanho você quer ou precisa pedir mais alguma coisa?";
         }
       } else if (state.lang === "fr-FR") {
-        if (lower.includes("combien") || lower.includes("payer") || lower.includes("carte")) {
+        const namePart = extractedName ? `${extractedName}, ` : "";
+        if (activeScenario.id === "intro_be") {
+          if (!completedMissions.has("identity")) {
+            reply = `${namePart}enchanté ! Tu viens d'où et comment ça va aujourd'hui ?`;
+            translation = `${extractedName ? extractedName + ", " : ""}prazer! Você vem de onde e como estão as coisas hoje?`;
+          } else if (!completedMissions.has("state")) {
+            reply = `${askedBack ? "Ça va super bien, merci ! " : ""}Super ! Comment dirais-tu que vous êtes prêts ou comment ça se passe avec 'être' ?`;
+            translation = `${askedBack ? "Tudo ótimo por aqui, obrigado! " : ""}Legal! Como você diria que vocês estão prontos ou como está usando 'être'?`;
+          } else {
+            reply = "Très bien ! Tu utilises 'être' avec naturel. On continue la discussion ?";
+            translation = "Muito bem! Você usa 'être' com naturalidade. Continuamos a conversa?";
+          }
+        } else if (/\b(combien|payer|carte|addition)\b/.test(lower)) {
           reply = "Ça fera 4 euros 50. Vous payez par carte ou en espèces ?";
           translation = "Fica 4 euros e 50. Vai pagar no cartão ou em dinheiro?";
         } else {
@@ -2309,7 +2455,19 @@
           translation = "Muito bem! Já preparo isso para você. Será só isso?";
         }
       } else {
-        if (lower.includes("kostet") || lower.includes("zahlen") || lower.includes("karte")) {
+        const namePart = extractedName ? `${extractedName}, ` : "";
+        if (activeScenario.id === "intro_be") {
+          if (!completedMissions.has("identity")) {
+            reply = `${namePart}schön dich kennenzulernen! Woher kommst du und wie geht es dir heute?`;
+            translation = `${extractedName ? extractedName + ", " : ""}prazer em conhecer você! De onde você vem e como você está hoje?`;
+          } else if (!completedMissions.has("state")) {
+            reply = `${askedBack ? "Mir geht es gut, danke! " : ""}Schön zu hören! Wie würdest du beschreiben, wie es euch geht (mit 'bin', 'ist' oder 'sind')?`;
+            translation = `${askedBack ? "Estou bem, obrigado! " : ""}Que bom ouvir! Como você descreveria como vocês estão (com 'bin', 'ist' ou 'sind')?`;
+          } else {
+            reply = "Sehr gut! Du nutzt 'sein' schon richtig gut. Worüber möchtest du als Nächstes sprechen?";
+            translation = "Muito bom! Você já usa 'sein' muito bem. Sobre o que você quer falar em seguida?";
+          }
+        } else if (/\b(kostet|zahlen|karte)\b/.test(lower)) {
           reply = "Das macht 4 Euro 50. Möchten Sie mit Karte oder bar zahlen?";
           translation = "Isso dá 4 euros e 50. Gostaria de pagar com cartão ou em dinheiro?";
         } else {
