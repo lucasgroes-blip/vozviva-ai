@@ -1224,6 +1224,7 @@
           "staying": "ficando/hospedado", "days": "dias", "experience": "experiência",
           "strength": "ponto forte", "team": "equipe", "how": "como", "much": "quanto",
           "today": "hoje", "sure": "com certeza", "here": "aqui", "you": "você", "are": "está/são",
+          "am": "sou/estou", "is": "é/está", "was": "era/estava", "were": "eram/estavam",
           "can": "posso/pode", "help": "ajudar", "what": "o que/qual", "for": "para",
           "your": "seu/sua", "have": "ter", "great": "ótimo", "morning": "manhã"
         },
@@ -1276,9 +1277,24 @@
         starterCards: [
           { id: "en1", front: "I'd like..., please.", back: "Eu gostaria de..., por favor.", example: "I'd like an iced coffee, please.", tag: "Cortesia" },
           { id: "en2", front: "How much does it cost?", back: "Quanto custa isso?", example: "Excuse me, how much does this jacket cost?", tag: "Viagem" },
-          { id: "en3", front: "Could you repeat that more slowly?", back: "Poderia repetir mais devagar?", example: "Sorry, could you repeat that more slowly?", tag: "Sobrevivência" }
+          { id: "en3", front: "Could you repeat that more slowly?", back: "Poderia repetir mais devagar?", example: "Sorry, could you repeat that more slowly?", tag: "Sobrevivência" },
+          { id: "en_be1", front: "I am / I'm ready — Are you?", back: "Estou pronto — E você?", example: "I'm ready to start. Are you ready?", tag: "Verbo To Be" }
         ],
         grammar: [
+          {
+            title: "Verbo To Be: Variações no Presente (am / is / are)",
+            explain: "No presente, o 'to be' se divide em três formas: I AM (I'm) para eu; IS ('s) para he/she/it; e ARE ('re) para you/we/they. Na negativa, adicione 'not' (isn't / aren't); na pergunta, inverta o verbo antes do sujeito (Are you ready?).",
+            q: "Qual frase usa corretamente o verbo 'to be' para 'They' (eles/elas)?",
+            opts: ["They is at home.", "They are at home.", "They am at home."],
+            ans: 1
+          },
+          {
+            title: "Quando o Português diz 'Ter', mas o Inglês usa To Be",
+            explain: "Idade, fome, sede, calor e frio em inglês usam 'to be' (am / is / are), nunca 'have'. Ex.: 'I am 25 years old' (Tenho 25 anos), 'I'm hungry' (Estou com fome), 'Are you cold?' (Está com frio?).",
+            q: "Como dizer 'Estou com sede / Tenho 30 anos' em inglês?",
+            opts: ["I have thirsty / I have 30 years.", "I am thirsty / I am 30 years old.", "I am thirst / I got 30 years."],
+            ans: 1
+          },
           {
             title: "Pedidos Educados: 'I want' vs 'I'd like'",
             explain: "Em inglês, dizer 'I want a coffee' soa seco ou impaciente para nativos. Use sempre 'I'd like' (eu gostaria) ou 'Could I get...' (eu poderia pegar...).",
@@ -1296,12 +1312,18 @@
         ],
         phrasesPt: {
           "eu gostaria de pagar a conta, por favor": { target: "I'd like to pay the check, please.", tip: "Nos EUA usa-se muito 'check'; no Reino Unido, 'bill'." },
-          "onde fica o banheiro": { target: "Excuse me, where is the restroom?", tip: "'Restroom' é mais educado em locais públicos que 'toilet'." }
+          "onde fica o banheiro": { target: "Excuse me, where is the restroom?", tip: "'Restroom' é mais educado em locais públicos que 'toilet'." },
+          "eu estou com fome": { target: "I am hungry.", tip: "Em inglês usa-se o verbo to be ('I am hungry'), não 'I have hunger'." }
         }
       },
       "es-ES": {
         flag: "🇪🇸 ES", name: "Espanhol",
-        dict: { "hola": "olá", "café": "café", "por": "por", "favor": "favor", "grande": "grande", "cuánto": "quanto", "cuesta": "custa", "reserva": "reserva", "habitación": "quarto" },
+        dict: {
+          "hola": "olá", "café": "café", "por": "por", "favor": "favor", "grande": "grande",
+          "cuánto": "quanto", "cuesta": "custa", "reserva": "reserva", "habitación": "quarto",
+          "soy": "sou", "eres": "és/é", "es": "é", "somos": "somos", "son": "são",
+          "estoy": "estou", "estás": "estás/está", "está": "está", "estamos": "estamos", "están": "estão"
+        },
         scenarios: [
           {
             id: "cafe", icon: "☕", title: "Cafetería en Madrid", desc: "Peça café, tamanho e a conta",
@@ -1328,9 +1350,17 @@
         ],
         starterCards: [
           { id: "es1", front: "Quisiera..., por favor.", back: "Eu gostaria de..., por favor.", example: "Quisiera una mesa para dos, por favor.", tag: "Cortesia" },
-          { id: "es2", front: "¿Me trae la cuenta?", back: "Pode me trazer a conta?", example: "Disculpe, ¿me trae la cuenta?", tag: "Restaurante" }
+          { id: "es2", front: "¿Me trae la cuenta?", back: "Pode me trazer a conta?", example: "Disculpe, ¿me trae la cuenta?", tag: "Restaurante" },
+          { id: "es_be1", front: "Soy de Brasil y estoy cansado.", back: "Sou do Brasil e estou cansado.", example: "SER para origem ('soy'); ESTAR para estado ('estoy').", tag: "Ser vs Estar" }
         ],
         grammar: [
+          {
+            title: "Variações do To Be em Espanhol: SER vs ESTAR",
+            explain: "O 'to be' se divide em SER (soy, eres, es, somos, son — identidade, profissão, origem, característica fixa) e ESTAR (estoy, estás, está, estamos, están — estado temporário, humor, localização).",
+            q: "Qual frase completa corretamente '___ de São Paulo, pero hoy ___ cansado'?",
+            opts: ["Estoy / soy", "Soy / estoy", "Eres / está"],
+            ans: 1
+          },
           {
             title: "Cuidado com o 'Falso Amigo': Embaraçada vs Embarazada",
             explain: "Em espanhol, 'estar embarazada' significa estar grávida! Para dizer com vergonha/sem graça, use 'avergonzado/a' ou 'con pena'.",
@@ -1340,12 +1370,17 @@
           }
         ],
         phrasesPt: {
-          "eu gostaria de pagar a conta, por favor": { target: "Quisiera pagar la cuenta, por favor.", tip: "Você também pode dizer '¿Me cobra, por favor?'." }
+          "eu gostaria de pagar a conta, por favor": { target: "Quisiera pagar la cuenta, por favor.", tip: "Você também pode dizer '¿Me cobra, por favor?'." },
+          "eu estou cansado": { target: "Estoy cansado.", tip: "Estados temporários usam ESTAR ('estoy')." }
         }
       },
       "fr-FR": {
         flag: "🇫🇷 FR", name: "Francês",
-        dict: { "bonjour": "olá", "café": "café", "merci": "obrigado", "combien": "quanto", "chambre": "quarto" },
+        dict: {
+          "bonjour": "olá", "café": "café", "merci": "obrigado", "combien": "quanto", "chambre": "quarto",
+          "suis": "sou/estou", "es": "és/está", "est": "é/está", "sommes": "somos/estamos",
+          "êtes": "são/estão", "sont": "são/estão"
+        },
         scenarios: [
           {
             id: "cafe", icon: "🥐", title: "Boulangerie em Paris", desc: "Peça croissant, café e pague",
@@ -1360,9 +1395,17 @@
           }
         ],
         starterCards: [
-          { id: "fr1", front: "Je voudrais..., s'il vous plaît.", back: "Eu gostaria de..., por favor.", example: "Je voudrais un croissant, s'il vous plaît.", tag: "Cortesia" }
+          { id: "fr1", front: "Je voudrais..., s'il vous plaît.", back: "Eu gostaria de..., por favor.", example: "Je voudrais un croissant, s'il vous plaît.", tag: "Cortesia" },
+          { id: "fr_be1", front: "Je suis prêt / Nous sommes là.", back: "Estou pronto / Estamos aqui.", example: "Conjugação de ÊTRE: je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.", tag: "Verbo Être" }
         ],
         grammar: [
+          {
+            title: "O Verbo 'To Be' em Francês: ÊTRE e suas variações",
+            explain: "Em francês, o equivalente a 'to be' é ÊTRE: je suis (eu sou/estou), tu es, il/elle est, nous sommes, vous êtes, ils/elles sont. Atenção: para idade usa-se 'avoir' ('J'ai 20 ans'), não 'être'!",
+            q: "Como dizer 'Nós estamos prontos' usando o verbo ÊTRE?",
+            opts: ["Nous avons prêts.", "Nous sommes prêts.", "Je suis prêts."],
+            ans: 1
+          },
           {
             title: "A regra de ouro na França: Sempre comece com 'Bonjour'",
             explain: "Entrar numa loja e ir direto ao pedido soa muito rude na França. Sempre diga 'Bonjour' primeiro, depois use 'Je voudrais...' (Eu gostaria).",
@@ -1371,11 +1414,16 @@
             ans: 1
           }
         ],
-        phrasesPt: {}
+        phrasesPt: {
+          "eu estou pronto": { target: "Je suis prêt.", tip: "Use ÊTRE ('je suis') para estados como 'pronto' ou 'cansado' ('fatigué')." }
+        }
       },
       "de-DE": {
         flag: "🇩🇪 DE", name: "Alemão",
-        dict: { "hallo": "olá", "kaffee": "café", "bitte": "por favor", "danke": "obrigado" },
+        dict: {
+          "hallo": "olá", "kaffee": "café", "bitte": "por favor", "danke": "obrigado",
+          "bin": "sou/estou", "bist": "és/estás", "ist": "é/está", "sind": "somos/estamos/são", "seid": "sois/estais"
+        },
         scenarios: [
           {
             id: "cafe", icon: "🥨", title: "Café em Berlim", desc: "Faça seu pedido em alemão",
@@ -1390,9 +1438,17 @@
           }
         ],
         starterCards: [
-          { id: "de1", front: "Ich möchte..., bitte.", back: "Eu gostaria de..., por favor.", example: "Ich möchte einen Kaffee, bitte.", tag: "Cortesia" }
+          { id: "de1", front: "Ich möchte..., bitte.", back: "Eu gostaria de..., por favor.", example: "Ich möchte einen Kaffee, bitte.", tag: "Cortesia" },
+          { id: "de_be1", front: "Ich bin hier / Wir sind bereit.", back: "Estou aqui / Estamos prontos.", example: "Conjugação de SEIN: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.", tag: "Verbo Sein" }
         ],
         grammar: [
+          {
+            title: "O Verbo 'To Be' em Alemão: SEIN e suas variações",
+            explain: "Em alemão, o equivalente a 'to be' é SEIN: ich bin (eu sou/estou), du bist, er/sie/es ist, wir sind (nós somos/estamos), ihr seid, sie/Sie sind (eles/elas/senhor(a) são/estão).",
+            q: "Qual forma de SEIN combina com 'ich' (eu)?",
+            opts: ["Ich bist müde.", "Ich bin müde.", "Ich sind müde."],
+            ans: 1
+          },
           {
             title: "Formal vs Informal: Sie vs Du",
             explain: "Com atendentes, desconhecidos e no trabalho na Alemanha, use 'Sie' (senhor/senhora). Com amigos e família, use 'du'.",
@@ -1401,7 +1457,9 @@
             ans: 1
           }
         ],
-        phrasesPt: {}
+        phrasesPt: {
+          "eu estou cansado": { target: "Ich bin müde.", tip: "Use SEIN ('ich bin') + adjetivo ('müde' = cansado)." }
+        }
       }
     };
 
@@ -1432,7 +1490,10 @@
       "desayuno": { syl: ["de", "sa", "YU", "no"], tip: "O 'y' soa como 'dj/i' suave ('de-sa-IÚ-no')." },
       "voudrais": { syl: ["vou", "DRAIS"], tip: "Pronuncia-se 'vu-DRÉ' (o 's' final é mudo)." },
       "croissant": { syl: ["crois", "SANT"], tip: "Soa 'crua-SÃ' (o 't' final não é pronunciado)." },
-      "möchte": { syl: ["MÖCH", "te"], tip: "'ö' com lábios arredondados dizendo 'ê', e 'ch' suave no céu da boca." }
+      "möchte": { syl: ["MÖCH", "te"], tip: "'ö' com lábios arredondados dizendo 'ê', e 'ch' suave no céu da boca." },
+      "sommes": { syl: ["SOMMES"], tip: "Pronuncia-se 'SOM' (o '-mes' final é mudo)." },
+      "sont": { syl: ["SONT"], tip: "Vogal nasal 'sõ' (o 't' final é mudo)." },
+      "bist": { syl: ["BIST"], tip: "Pronuncia-se 'bíst' com 'i' curto." }
     };
 
     function splitWordSyllables(word, lang) {
@@ -1711,7 +1772,7 @@
       }
     }
 
-        function speakText(text, rate = 1.0) {
+    function speakText(text, rate = 1.0) {
       const cleanText = String(text || "").trim();
       if (!cleanText) return;
 
@@ -1749,7 +1810,6 @@
 
       playFallbackAudio(cleanText);
     }
-
 
     function normalizeWords(str) {
       return String(str || "")
@@ -2164,6 +2224,20 @@
             ptMeaning: "Eu concordo.",
             explanation: "'Agree' já é um verbo em inglês, portanto não leva 'am' antes."
           };
+        } else if (/\b(he|she|it) are\b/.test(lower)) {
+          feedback = {
+            hasError: true,
+            corrected: text.replace(/\b(he|she|it) are\b/i, "$1 is"),
+            ptMeaning: text,
+            explanation: "Com he, she ou it no presente, o verbo to be é 'is' (não 'are')."
+          };
+        } else if (/\b(we|they) is\b/.test(lower)) {
+          feedback = {
+            hasError: true,
+            corrected: text.replace(/\b(we|they) is\b/i, "$1 are"),
+            ptMeaning: text,
+            explanation: "Com we ou they no presente, o verbo to be é 'are' (não 'is')."
+          };
         } else if (text.trim().split(/\s+/).length >= 3 && !/[.!?]$/.test(text.trim())) {
           feedback = {
             hasError: true,
@@ -2297,52 +2371,6 @@ Responda APENAS um JSON válido com estas chaves:
               ...chatHistory.slice(-4),
               { role: "user", content: userText }
             ]
-          })
-        });
-        if (!res.ok) throw new Error("OpenAI HTTP " + res.status);
-        const data = await res.json();
-        rawText = data.choices?.[0]?.message?.content || "";
-      }
-
-      const cleanJson = rawText.replace(/```json|```/g, "").trim();
-      return JSON.parse(cleanJson);
-    }
-
-    async function translateWithAI(ptText) {
-      const meta = LANG_META[state.lang];
-      const prompt = `Traduza a frase em português abaixo para ${meta.name} de forma natural no nível ${state.level}.
-Responda APENAS um JSON válido no formato:
-{"target": "tradução natural", "tip": "dica curta de uso ou pronúncia em português (máx 1 frase)"}
-
-Frase: "${ptText}"`;
-
-      let rawText = "";
-      if (state.provider === "gemini") {
-        const model = state.model || "gemini-3.5-flash-lite";
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        });
-        if (!res.ok) throw new Error("Gemini HTTP " + res.status);
-        const data = await res.json();
-        rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      } else {
-        const model = state.model || "gpt-4o-mini";
-        const res = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + state.apiKey
-          },
-          body: JSON.stringify({
-            model,
-            response_format: { type: "json_object" },
-            messages: [{ role: "user", content: prompt }]
           })
         });
         if (!res.ok) throw new Error("OpenAI HTTP " + res.status);
@@ -3004,14 +3032,6 @@ Frase: "${ptText}"`;
           ? "Could you help me with that, please?"
           : "I'd like to order this, please.";
         tip = "Sem conexão no momento: usando frase padrão do Modo Demo.";
-      }
-
-
-      if (!target) {
-        target = state.lang === "en-US"
-          ? "Could you help me with that, please?"
-          : "I'd like to order this, please.";
-        tip = "Modo Demo: frases comuns já são traduzidas; para frases livres ilimitadas, configure uma API Key em ⚙️.";
       }
 
       resEl.style.display = "block";
